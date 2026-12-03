@@ -6,7 +6,51 @@ alarms and behaviour**. It is written to be executed by an agent with no prior
 context. Read `C_PORT_PLAN.md` for the feasibility analysis behind it;
 this file is the "do this next" companion.
 
-Status legend: **[x] done**, **[ ] todo**. Milestone M0 is complete.
+Status legend: **[x] done**, **[~] watchface done, remote to do**, **[ ] todo**.
+
+## Status (2026-12-03)
+
+The **Luped watchface** is ported (`variants/luped-c`); **Luped Remote (M7) is
+not** and stays JavaScript. What exists and how it was checked:
+
+- `variants/luped-c/src/c/`: `face.c` (state, messaging, scheduler, alarms,
+  diagnostics), `layout.c` (every draw path), `val.c` (owned JS values with
+  `Number()`/`String()`/`===`/truthiness), `jval.c` (strict `JSON.parse`),
+  `jsnum.c` (exact `toFixed`, `String(number)`, `Number(string)`), `sha256.c`,
+  `strbuf.c`; watch-only `pebble_main.c` and `ui_pebble.c`. `config.h` is
+  generated from `variants/luped/watchface-config.json` by
+  `scripts/gen-c-config.cjs`.
+- `npm test` runs `scripts/test-luped-c.cjs`: it builds `tests/c/run_goldens.c`
+  with the host `cc` and requires all 45 Luped render and 50 Luped protocol
+  goldens to match exactly (helper scenarios are M7), plus the SHA-256 vector
+  test. A deliberate 1 px change fails it.
+- Emulator (fixture data injected the same way in both builds): Pebble Round 2
+  graph and Large Glucose are pixel-identical to the JavaScript build; Pebble
+  Time 2 differs only in the clock and loop age, which ticked between the two
+  screenshots. Minute redraws (Time 2 footer, Round 2 strip with the ring
+  redrawn clipped to it) leave no artifacts.
+- Memory: 51.5 KB app heap free at runtime on both platforms (JavaScript build:
+  ~28.7 KB); app image well under the 64 KB virtual-size cap.
+- Not yet done: M7 (remote), on-device soak and battery comparison, a real
+  phone link with Loop/Trio (the native `app_message` path, including the 15025
+  handshake, is untested against elbbepTransport), the pixel-budget table, and
+  the release script's native path.
+
+Deviations from the plan, and why:
+
+- No stub `pebble.h`: the portable modules call `ui.h` and `platform.h`, which
+  `tests/c/host.c` implements by recording (same coverage, less to fake).
+- Poco draws immediately, clipped to `begin()`, into a framebuffer that keeps
+  everything else. The port records each `begin()…end()` as a display list and
+  replays it in one of eight child layers whose frame is the transaction's
+  rectangle (the clip); the window has no background fill, so untouched pixels
+  persist as under Poco.
+- `fonts_get_font_cap_offset` is not in the SDK. PebbleOS computes it as
+  `max_height * 22 / 100`; the port takes `max_height` as a one-line
+  `graphics_text_layout_get_content_size` height. The pixel-identical Round 2
+  screenshots confirm it for the fonts on screen there.
+- Writes: `plat_msg_write` fails while the outbox is busy or before the phone's
+  first message, where Alloy's `write` throws; the reopen path only retries.
 
 ---
 
@@ -181,7 +225,7 @@ Harness + goldens + `npm test` wiring + `scripts/goldens/README.md`.
 
 ---
 
-### [ ] M1 — C skeleton and the C-side test runner
+### [x] M1 — C skeleton and the C-side test runner
 
 **Goal.** An empty native app builds for emery and gabbro, and the stub-`pebble.h`
 host runner can execute a scenario and emit a log.
@@ -209,7 +253,7 @@ builds and emits an (empty) log for every scenario; `npm test` still passes.
 
 ---
 
-### [ ] M2 — `ui.c`: the graphics shim
+### [x] M2 — `ui.c`: the graphics shim
 
 **Goal.** Faithful, behaviour-matching drawing primitives, mapped 1:1 to the
 firmware calls Poco makes.
@@ -240,7 +284,7 @@ matches the recorded `graphics_*` calls for a fixed set of inputs.
 
 ---
 
-### [ ] M3 — Layout engine (the face)
+### [x] M3 — Layout engine (the face)
 
 **Goal.** Reproduce `face()`, `fullScreenFace()`, `roundFullScreenFace()`,
 `graph()`, `drawGlucose()`, `arrow()`, `drawVariantRing()`, `drawCgmStatus()`,
@@ -258,7 +302,7 @@ corpus and reports the first differing primitive.
 
 ---
 
-### [ ] M4 — Scheduler and events
+### [x] M4 — Scheduler and events
 
 **Goal.** Match STATE_MACHINES.md §4 (single-flight render with dirty/priority
 flags and coalescing) and the event wiring from `global.js`.
@@ -277,7 +321,7 @@ coalescing and the retry.
 
 ---
 
-### [ ] M5 — Phone protocol
+### [x] M5 — Phone protocol
 
 **Goal.** `app_message` in/out matching PROTOCOL.md and STATE_MACHINES.md §3, §6.
 
@@ -296,7 +340,7 @@ native calls). The `data-*` scenarios are the JSON-parser acceptance tests.
 
 ---
 
-### [ ] M6 — Alarms, sound and Find my Pebble
+### [x] M6 — Alarms, sound and Find my Pebble
 
 **Goal.** Match vibration and audio exactly.
 
@@ -337,7 +381,7 @@ and beeps sound the same.
 
 ---
 
-### [ ] M8 — Signed boluses
+### [~] M8 — Signed boluses
 
 **Goal.** The HMAC-SHA256 path matches `signing-vectors.json`.
 
@@ -376,14 +420,14 @@ memory numbers, the recomputed pixel budget, and the soak result.
 
 ## 7. Suggested task order (checklist)
 
-- [ ] M1 skeleton + C runner + shared corpus
-- [ ] M2 `ui.c` + `test_ui.c`
-- [ ] M3 layout + `test_render.c` (all render-scenarios pass)
-- [ ] M4 scheduler/events
-- [ ] M5 protocol + JSON parser (all protocol-scenarios pass)
-- [ ] M6 alarms/sound/Find
+- [x] M1 skeleton + C runner + shared corpus
+- [x] M2 `ui_pebble.c` (checked by emulator screenshots, not a `test_ui.c`)
+- [x] M3 layout (all Luped render-scenarios pass)
+- [x] M4 scheduler/events
+- [x] M5 protocol + JSON parser (all Luped protocol-scenarios pass; real phone untested)
+- [x] M6 alarms/sound/Find (goldens; on-device sound untested)
 - [ ] M7 remote (views + chord)
-- [ ] M8 signed bolus (signing-vectors pass)
+- [~] M8 signing in C passes signing-vectors; only the remote sends boluses (M7)
 - [ ] M9 verification, pixel budget, soak, cutover decision
 
 ---

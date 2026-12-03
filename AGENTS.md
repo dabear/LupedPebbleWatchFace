@@ -13,6 +13,14 @@
 - Builds are reproducible except `pebble-app.bin`'s build time (0x7C), GNU build ID (0x94, hashes the absolute stage path) and header CRC (0x14), and `manifest.json` timestamps/CRCs, so compare hashes only between builds from the same checkout path.
 - Tooling: Pebble Tool needs Python 3.10 on Apple Silicon (`uv tool install --python 3.10 pebble-tool`). The SDK's `.venv` must use pebble-tool's Python minor version, or the build fails after the Moddable prebuild with `SRE module mismatch` (recreate `.venv` and `pip install -r sdk-core/requirements.txt`, or reinstall the SDK). Fallback executable: `/private/tmp/cgm-pebble-venv/bin/pebble` (5.0.40, SDK 4.33.1); temp cleanup can break it (`No module named 'pebble_tool'`), then recreate the venv with `pip install pebble-tool==5.0.40`. The macOS emulator needs Homebrew `libpng`.
 
+## Plain-C port (`variants/luped-c`, Luped only)
+
+- Status and plan: `C_PORT_IMPLEMENTATION.md`. Same UUID as Luped, so installing one replaces the other. Build with `pebble build` inside `variants/luped-c` (seconds; no Moddable stage). After changing `variants/luped/watchface-config.json` run `node scripts/gen-c-config.cjs` (`npm test` fails on a stale `config.h`).
+- `npm test` builds `tests/c/run_goldens.c` with the host `cc` and requires the Luped goldens to match exactly; behaviour changes go into `main.js.in` and the C together.
+- Keep portable modules free of `pebble.h`, float `printf` and libm beyond `floor`/`sqrt`/`fabs` (`pow`/`log10`/`fmod` alone pushed the image over the cap). The app image (`.text + .data + .bss`) must stay under 64 KB: put large buffers on the heap (`malloc` in init), as the display list and inbox copy are.
+- Text placement needs `fonts_get_font_cap_offset`, which the SDK lacks: PebbleOS computes `max_height * 22 / 100` (`~/code/_research/PebbleOS/fw/applib/fonts/fonts.c`).
+- Screenshot fixtures for A/B against the JS build: inject the same `DATA` in both from a scratch copy. A JS fixture that swaps `this.message` must keep a `write` that swallows errors (the emulator has no phone, and the reopen path calls `close()`), or Alloy shows a fatal error.
+
 ## Memory
 
 - Every module the manifest matches goes into the Alloy archive, imported or not, and the archive costs app heap about byte for byte. Keep code a variant never runs inside `// @if`. Luped's manifest leaves out Moddable's typings include and its stage leaves out `protocol.js`. Archive contents: `build/variants/<v>/project/build/mods/emery/mcrun/tmp/pebble/release/embeddedjs/files/*.xsb`.

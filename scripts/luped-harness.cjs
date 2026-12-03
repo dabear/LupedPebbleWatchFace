@@ -13,6 +13,10 @@
 // read the same clock and tests advance it explicitly, so runs are deterministic
 // on any machine and in any order.
 
+// The goldens hold local clock times (footer, reading time): pin the zone they
+// were recorded in so they pass on any machine (tests/c/run_goldens.c does too).
+process.env.TZ = "Europe/Oslo";
+
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");

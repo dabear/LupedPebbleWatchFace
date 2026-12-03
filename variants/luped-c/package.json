@@ -1,0 +1,52 @@
+{
+  "name": "luped-cgm-c",
+  "author": "Luped CGM contributors",
+  "version": "0.1.31",
+  "private": true,
+  "description": "Luped CGM, plain-C build (C_PORT_IMPLEMENTATION.md)",
+  "license": "MIT",
+  "keywords": [
+    "pebble-app",
+    "watchface",
+    "cgm",
+    "loop"
+  ],
+  "pebble": {
+    "displayName": "Luped CGM",
+    "uuid": "bf32924c-4839-449e-9e56-ee190249acb2",
+    "projectType": "native",
+    "sdkVersion": "3",
+    "targetPlatforms": [
+      "emery",
+      "gabbro"
+    ],
+    "watchapp": {
+      "watchface": true
+    },
+    "capabilities": [],
+    "messageKeys": [
+      "COMMAND",
+      "DATA",
+      "ERROR",
+      "CONFIGURED",
+      "DIAGNOSTICS",
+      "RESULT"
+    ],
+    "resources": {
+      "media": [
+        {
+          "type": "bitmap",
+          "name": "IMAGE_MENU_ICON",
+          "file": "images/luped-menu-icon.png",
+          "menuIcon": true,
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ],
+          "memoryFormat": "SmallestPalette",
+          "spaceOptimization": "storage"
+        }
+      ]
+    }
+  }
+}
