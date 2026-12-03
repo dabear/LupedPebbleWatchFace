@@ -393,6 +393,9 @@ static void deinit(void) {
   connection_service_unsubscribe();
   app_focus_service_unsubscribe();
   unobstructed_area_service_unsubscribe();
+  app_message_deregister_callbacks();
+  free(s_inbox);
+  s_inbox = NULL;
   window_destroy(s_window);
 }
 
