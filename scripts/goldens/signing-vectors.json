@@ -1,0 +1,307 @@
+[
+  {
+    "keyHex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "message": "v1|0123456789abcdef|1|1798000000|signedforcedbolus|0.1|1",
+    "mac": "13a4490a0bf5e282940bae1e715290c5"
+  },
+  {
+    "keyHex": "16a8ad935395814330aa13e7750f565ae2083bc71d969d8f744c09fde6d01145",
+    "message": "",
+    "mac": "156459dd4d2f4d792931ec8a6a5a64e6"
+  },
+  {
+    "keyHex": "dbc1c65a127c8d14c9e2f385127c5d4698eb78d10a053f1735544a13c1525655",
+    "message": "c",
+    "mac": "f7829cfad7f639d98f39ed618481262e"
+  },
+  {
+    "keyHex": "ca72cb8a58394df543f9957b35fb2f18349d8bd8de4eea082a439df2803ab452",
+    "message": "U!}ÌsÆc\bRÿ\u0013$RYf0K®ºevu2ñB1ÂÝÖ07\u000f<!ãñS|íÔÙ\u0002§þçQúf",
+    "mac": "4e3e37fa75e0a7db4e7bafd5d3dbca0b"
+  },
+  {
+    "keyHex": "3e6bb5a598341024e9c5434f7ec73f26ba7e141e9547cb9704fb6aea884a6397",
+    "message": "XÈ\u000eCMKKTLnà\u001dà×<¦\u001b\b|qJà\u001dÚ\u0010 1T¡RMF\u0011Þ\u0001ßÙ±òÑ÷è",
+    "mac": "b8633112930585e8faa9a2c1a6dfe8e2"
+  },
+  {
+    "keyHex": "c93f3bec7355bf0d7d2316737d50f918a09da7862a3e576bca8d31259afbe1ef",
+    "message": "%p´ÎbÒ!§Úb3-¬Ïõáßs#Þ²0æ£|\b\u0013b\u0001ÌOÃ/Õ\u0018\u0016C,Ðä\u0012VÆeZ\u0007¹ùÊ\u000e",
+    "mac": "246f10ece6576b667038db3644f2f1a8"
+  },
+  {
+    "keyHex": "0a4148c655e926686f0600e602a2ad8c0168a68a3c274b61b50ac80337ba68e3",
+    "message": "V\u0004·ñ\tP¢7ð\u0013ÊRÚ[\fÓÓHºjF,=6±zÛ[Ö¨\fØÉ¬u(rDW)³ ·ö©å`;ssáy°÷soiW",
+    "mac": "debef68ffae1670993e5a90cab71306e"
+  },
+  {
+    "keyHex": "1be8732951c82acdfd52ec3298734cfb504f4ba9685c4a669e8c8fa23623283b",
+    "message": "ÊÙD\fÔ%ìç*ö!h:u¿ \u0010X ²Èü!&\u001c9Ðò-Éh8ÖûÅ×DøBQÞkI\u0019î]& \u0010(¯í¸9ª",
+    "mac": "c793fee1c54dea05871a0cb97a6bd6ea"
+  },
+  {
+    "keyHex": "a4030d3e4f99e8087e3697c9f913c22960fbe330f6d9be71c8b428bb4147569f",
+    "message": "bø=êjpõ\u0003×\u0004ãt´IBÙDZ5¶\u0015[ÍÕrÛOÂgL\u0016Ddb6Á£¨P!ÚþQ\nP\u0003W×z52oÓfìT",
+    "mac": "ebcfffb53c41bcb81cf8b6b789c65c80"
+  },
+  {
+    "keyHex": "5b6e93091610291a5c82c465945f973c161ff0e9328d47a5968c3166e2b1e53d",
+    "message": "á[y\u0015+õÄbNh2ç]¬4»z~¯Ù*´c§\u0003U9çôeÓõæ¯8ú\u000bì3Üê®0û¯æßØ14Òº\rÏ+d2°%tÒë_£\u0011ìm\u000b\u001dÐÃr½\u0019cùÅv§\t\"?}_~Ãû§¨ÒEÇçg\"¥ý\u0000ºáÏ",
+    "mac": "f558fbb900de47eb7b9b7f14f1095b37"
+  },
+  {
+    "keyHex": "19adcfa8cd2db6ea935813f9103a4621b0eb4589f3134a6024872ab87aeb7c44",
+    "message": "ôVvn\u0017ñ%mÿïÒ{éWâD\u0019<»±qå\"UdÅ\u001cîiVÞJ¼;(t5\r=é\tÁ\u001eä$<X®G**¹0ÙA¤¶\u001dz\u000fì+Y\u0010¾o`À\f=Y=öY®ôH\u0007lâ\u0013\u0003\u0006%-Ù¤} Ò\u000fÇÐ\u001dªHF\u0014\u0013×o\t\u0014Ø",
+    "mac": "2066d3aa84da0a486a78aebec53638f3"
+  },
+  {
+    "keyHex": "cf1535df15b5e36aba3bc53ed378b9872f1b91b29c57b06febb4c373cc7551b8",
+    "message": "\u001bZïõXô\"OÁK\u0011àjÑ\nøÑ±?L&<Sî¦$×\u0006êçÊ\u0015¢|5('p¬eóÌ=\u0015½\u0017Tïç^¶+(·¤çÁ\u001fdLGæ\b\u001b;óÈ\u0002r7\"xñóÅÌ0Ä9!Ûg=`B¸Àcnâ\u001cG^ÂùÏ\u0005x]>0\u000e*v\u000b",
+    "mac": "7664203b768fc7b82db9d22b01ed785f"
+  },
+  {
+    "keyHex": "4abd8e594b3edb40145bd04d1e3bb04e433b340124105ea33913e83e2faa89ea",
+    "message": "¾\u000f\u0002?¥Ù{\râ¯üqHsú x\u00130{\b_Wâ\u0006Ïòä2à\u0004c]%LÝ¯©V\u0001ðÎ¦ÚK*\u000f\bÕó\u0010uxBmÈügy\"Y,\t+õ\u0003\b5±¦cå«\u0011àKà»T\u0015\f)[¯\u000eÍH1:í:9\u001b,\tÅ\u00190ó*\u0019j9½¸\u0017y %¬",
+    "mac": "130885d064e45429089ac8aacb01d496"
+  },
+  {
+    "keyHex": "f077ff922e89971c72f0d9355f54c506f5689438b9e6f940910254238f121e3a",
+    "message": "zË:K¤8ú\\è¬å²h4Y¯\tüR~à\u0012\u0017ÚÜw\u0012ÎCÇ7ö5\"E§G/~ºÌ|lûª@\nJüÅ\u000eÈ¹Eýí\u0010!K÷ÓÌâ\u001e\t\u0018¾Qµ\u0014»ÚÜùT\u0016Z¥»\u0005ÌÃp1\u000f{kú\u0007PòÜ#C\u000b\u0006d jPÏ,\u000e»ro\u0010",
+    "mac": "94b6f80d44fc0ca999aee241a1cc4aca"
+  },
+  {
+    "keyHex": "f4202e759ac5b2b26728f584b9208a2f82186a8ac87087146a1eec6ffaf1cfae",
+    "message": "uõ\u000ez:u\u0013#ÿÚõ`× ¶°\n\u000e-aÿæp|«ÒGtôÉ\u0012L§ä2 ôÑ\u0016Û\u0005L®Ïç¯Õg)ÖMÞêÙ;@õ+SVÿÉ(\u0018\u0014Vª\u0019áúXù¸Ä'ýñ:Ø'ûhÚxÏ»zßÎ@¸ÃÛm¾Ð=4ÞDÃ\\#\u0015X;êR®\u0006{ïvÎPÐñÀ´ ²|¤\u001ep¼BlK=\t-\n$ ÑnÃ\u0015j\u0018â« \u0012ë\u0004\u0004Tþ2ÑýçnRºã\n\u001akÙG*ÔxÓK5",
+    "mac": "8fb1447b4b07e45ecadd071fa8a539fb"
+  },
+  {
+    "keyHex": "65a7c12705fcce7aee5a57bd15499393",
+    "message": "",
+    "mac": "bd51f73ca8fd58c8367cf35ecc1c6a25"
+  },
+  {
+    "keyHex": "9c05cf2a11541a38a58ef36ac745feb6",
+    "message": "ñ",
+    "mac": "2c391d1c5a9a1ceb59e21de33bf3f81d"
+  },
+  {
+    "keyHex": "97b802451d3bd2a6d8e3fa174ce9c232",
+    "message": "\n]#*á\u000b\u0001rÁF\"ÀÃ\u0014/Ò?ÂÓ/q\u000eåVFSå.¿^éB\u000e´}Ë$¼ÕÃBûrr=\u0005Ðc®",
+    "mac": "744325b9b5a2e0547367381859283628"
+  },
+  {
+    "keyHex": "299a91b5c102fe8f507607db45fed56b",
+    "message": "]²\u0004M\u001aÉÞá&´Ûÿc\u0016£Å\u0003f\u0013ùJúû$t/}ÉÕs\u0019>¥)Ï\u001a!»û<iDäø",
+    "mac": "2e6c297ff81855c64e2ac7930242496c"
+  },
+  {
+    "keyHex": "dc998338155ad6215dcc05fa41152d34",
+    "message": "\u0000HMÎµô¬üÈ6éþë[\u001fMÌES+æÑîúÇbäòaÄM£kÕÛ~\u0002y:-¡`\u0012'Û¹ÆïÉ$-",
+    "mac": "f6e8eb87f76c0e93c4bbb5a304dee52f"
+  },
+  {
+    "keyHex": "818ce59ee8f3c52a73bdc8cf8ebb96af",
+    "message": "µÜ\u00006\u0011©hà\u0012­óBL@\u0013Y\u0010^'5Gè_¬ý\u001ev´¤Ñ\u000f>rxÖXLÔb\u001dØ4ûññóá%¸@Êô^B",
+    "mac": "694d04f169122d39a4640b05cb9f77c6"
+  },
+  {
+    "keyHex": "562abaf56dfa2efe465f856c2f1cbd88",
+    "message": "¾!{µÚðr?x\t<\b¾áèzwjM`Þ\u000b}rñ8¯=ÿè,ºBE\tá\u0003Þ\n¯V©ðÅ2AÉ\u0000n\b#½&¹Í×",
+    "mac": "32f0e9c11d1041833a698bea5c6d3a9a"
+  },
+  {
+    "keyHex": "28c511a419c7f95ab36a5bc2662e7ad7",
+    "message": "Û\u0016[<Ci]ò©¶ô+\u001a±\u0015\u001d\u001d\u0011ð·ã#A0³a\u0006\bö®ìøj\u0017U0ÓåÄV\u0013åû6\u0012\u0006vnDqÛè",
+    "mac": "87abdcf9d5a462e3d9bb62cd02b0f36f"
+  },
+  {
+    "keyHex": "8a24a811ab62559fb08e394c69bf3056",
+    "message": "\u0014\u0015ßL\u0010\u0018{5ûñrêI\u0005Rà+Ç\u001d\u0018\u0000Å\r!\u0002)L°*cÕ\tÚÏeõãÐþ[5)e¢\u001e¼o;¸\u0004xSÓctÕjQa´¶\u0007\u0019ü\u0007Í§|úw¾\"\u0012\ný¦s@tz í@y¼´!A\u001eË>9",
+    "mac": "3f4c2fcaa352a96fd3902e21ee0e4172"
+  },
+  {
+    "keyHex": "ab386a3248f3aa62a5f33f94b171ba4c",
+    "message": "9ùxÝ3÷\"à\u0000ý\u0012-\\|à\u0005smÜ:>r\nb$E\u000e/m¤à£\u0003+\u0000ÕmÇXæüì\u0017\\\bÎo\u001a}Õõ\u0016½ó^!²@¦´Òk¦ñÓ \u001c4 ¡FÂEÁnz$÷C.E-9¡M4ªÛõâëõw\\\bßwN\u0002",
+    "mac": "8de08110914e59ac97897dc7ff41bbad"
+  },
+  {
+    "keyHex": "0cd235d63cda4b8d885d2292f5170478",
+    "message": "¹; \u0013æKÌ\u0018j\u0005\u0000G§´1{¨?^TcNB\u000bh[>8 N÷+?°r\u001céÒ®§Á£<Ô±@´y×, IíZÅð8M4Û\u0006ÖúE×ª®Xõ¬ôÌ\f÷g¥úcM\u0014k?Ä»K\u000evI7\u001e®Îµ?äXN¹¯Ø2,´",
+    "mac": "68f37a1499d87255ca6c9a9a50bd7c55"
+  },
+  {
+    "keyHex": "9775f2e4f61d6367d83315b729216016",
+    "message": "ùråYâ¢¸ú'Lº«Õ|l}Õ0Þ9\u0007{&xz\u0019\u0011,-éG\tm×\u000b\r\u001då·EíOÿ¿\u001aaéè°är7Bÿ\u0013ºiÕÌÜÌxFµc\u0015IìÍÉ\u000e¢|ù{³%z\u001dlà³I\u000eóüÃïºäT·\u0010a x¤.¹ÿØØqã¬Ü³Èpº:K",
+    "mac": "02715ef00a228d1f3547e6a3eb0f9ea1"
+  },
+  {
+    "keyHex": "d3f4d0dd26546187d162cd9d4e194ee0",
+    "message": "4Îkz,Sÿ\u0019»\\AÿOã\u001eêu\u0005¹¤p,%Á\u0012)\u001dK§·\u00185q\u0013ÕE$:ZÍ¨\u0016¶n¹¬)&ÝY¸Óe5ûk¨¸gé[\u0017T\r.ÞúßÐ`)(ëÄ°Ð®\u0005äÝK´ ËÏ&/Ü\\­Ä¾²x%Ý/ó®î\u0003\u0011i\u0015´Ò3r\f ít\u000bA-",
+    "mac": "f381234ce59af209fe2028a971447af4"
+  },
+  {
+    "keyHex": "a3f40476c5ecba02f67685d446236553",
+    "message": "SÛ÷¹xW\u0006±hÂ\u0011(\u0004¥a÷ö]0´\u0005á;\u0017à§ÞG\u0005xîPÚù&\r³ø»ºqqZ!\r¥¯ß Öx_%VÐÇ°)Ò&öà]±?´·uä\u0006hé$¦>\råR\\«Bc¾\nõ\u0019\t¿\u0013É\u001dEM-\u001fc§<øg¥uýÒ\u001aü\u0005ê{²-\u0005\u0013Fºfÿ]fáÇð»\u0019\u0002ð-ñãÁµ\u0014Ü`þÛA¥J\u001cà\u001e+È­Z¹1I0°¢\u0003¤Û(°.\u001a¡\t;,¸32\r._xôH^",
+    "mac": "5bcef760bc4ace9ad19a1b6744c7e816"
+  },
+  {
+    "keyHex": "aa0d3d65b9d06f0cafb8450e4863519651496011d41ea20adef40823625293341ba4cc565739454ccb240374e0b9c88df02ae9cd16ac5a27bb69b2e95110413f",
+    "message": "",
+    "mac": "8c64b37641ebcdf2a170bccb99220b98"
+  },
+  {
+    "keyHex": "455f8a953a28b39192766612292a2871b12ab2f1d54454b800a19d8f55293c135057ed0c8f7e7712b385e96e19ef0dc9c9060b6d09466714ce4b1adc618094e1",
+    "message": "8",
+    "mac": "9b9eb5f2ce3ad5199cfe0b4c9ba3c6df"
+  },
+  {
+    "keyHex": "0eec256e57549dcf5608dd59696b2d87691c0f390684140d5bfd530066a1bd10813be40ba634000aaf532d12dfe1a063a2bbbbd8301b183de903e2fcb84a4fb0",
+    "message": "\by>G\u0014Ù\u000elöÖ\u0000þ\u0014á &Lî'\u000b êükévs«GÉÜ=§\u0014pMóÙÇÜ\u000b»yLç",
+    "mac": "d4a0acd356b83dbbaca879b2850ffb29"
+  },
+  {
+    "keyHex": "8bc0e3355cf36b5462476477590e214ef5f2feabed2e1da0a94319439a1d3c2dcde32ebfbc5847a2c71696c216a8e6f7dd6cc52617e3ea76cd344e35eb744d13",
+    "message": "·af³Ý·kÙ+\u001c¡\n\u0013[n IùGeNþÎÌõéKßôåe\ríß\u000eÌ\u0015V o¤½¥¿¨|´ýÖå",
+    "mac": "04c883f608e1c64b8db9a127ad278fe0"
+  },
+  {
+    "keyHex": "d7c54851f274e3d6ff26eee87bd02bb910c2a0a687c07d1b7624b9f155229868216dc79360deb568abfe299936468cf79a7b9776ab1b540a61f844d25e9135be",
+    "message": "\u0002=·$p5y²¹ë¢$Ùùjü¸· º\u001f¦Q!z\u000e\u000eô×ËyY\u000bêó)»ârgzÙÔRÿÍ·R",
+    "mac": "466891b432adea5c9944cfd3e09455e3"
+  },
+  {
+    "keyHex": "d3b4e2ee830e9d4f173d4babf466a09d9d6521144c250419cacc0a906210258c65cf5e5ef0a2ceaf2f1f2024bead1576ac53a21560667a8cc27d32c1ba29bfdf",
+    "message": "'\u0003\bì\u000e;fìíÓM\u001aûRø~\u001c&ñ`;(_Ñ<l#~½\u0018{®à]ÿOKÊª¸yýé\u0000+âöèXì¶ÎKrÉõ",
+    "mac": "ae01656a25fdf6975c77f1ae4c4fc589"
+  },
+  {
+    "keyHex": "4eb6ba317900de5297d51cdc4ef99cd2336cdbf7752bcfb17a0917743d52c6ebba6ed7770e92c03afa8e805466258aaf64c6066d2c179cfc99416e1d1fa06ae8",
+    "message": "H\u000e[\u001a*)£ÄU\"LE2¾a²¯\u0000u\u00046\u0016tlDÁvãàJ\ngï\tÐÙéõ.Gè_hk¹®æ%K/Ó\u0001ÙLã",
+    "mac": "8a5c6ca0972297751feb2b74948d707c"
+  },
+  {
+    "keyHex": "ee3df1cd7ebb133cebdb5458249b160691eda5220151ef8f62a5119a019bbdd82387184a604623db6a8e8dcd7f8846aa44751a4e8806539c58d086155fd8315e",
+    "message": "\u001b%IW¬:Å­¼¸RøZÞÆ¢\bÕj -mdÀ£\u0017ec¢íaÑØtrtÛ +wìU¦\"GýåÄ\"\u0011jc¶Ì\u0003",
+    "mac": "d16324f03dd1475b284cf3e9d549b622"
+  },
+  {
+    "keyHex": "f498d8515fe2b88716a90827c4ca6e73ba99b1ec50bcb07b5bc53b01cacf9b45dfe1584105d0332f281a2f33383fd317919983d9c8a197231f44b0f4f54ef226",
+    "message": "\u001edxnzSqáç;´Édõ\u0015;jÏØ¹ïýoU6¨Ò\r»¿7­¨××\n\u0004cO¼Øvº%÷&ÌÍÎV\u0013ù\u0003X#º¯\u001d\r{ñªÁl_&R\u0005$0Ú&\u001fi©×\b!\u0014%¥h\u0012à÷Ï³ïyj#\u0000Q¨ÀJ\u0004µÃ~ñPò",
+    "mac": "57a25fe3fbc1e063320df49f75584693"
+  },
+  {
+    "keyHex": "d33493c7e60253941e744b680b152a089effdfd708697bdec9cbb5221ad49b48c995dfc38d5100e31d04fcb8298da95b0ec207edba6c8f223fd2943ab6354e81",
+    "message": "§o_\u0000@§DÚ©+ãF\u001cfÅö\fñùØZD{Öä²è 2,µnùDA´%£õ³51\u000bb\u0007¬\u0016¨\u0005\u0018u±À¾{BòJÞ*~Þ\u0003¡Dd\u0001ôSsö7B\u0005pÎ¦w\u001agÛËäÔNjõSÎ CÇÑLq¥\u0001×Í8Ñö\u0003ß",
+    "mac": "c352cf3e99808b801e433c937a0fb567"
+  },
+  {
+    "keyHex": "82af4e35ec036eb362040a45b4b10e333d4900c179bcadbf592610068944dadf3c2363ad77545d9e511cc09a14413cc6fb821d7046c876e124f83bc911107556",
+    "message": "\u000bçÖ\u0018XNú±Å¹·þ\u001c):á9SÕ~\u0012Q¾ËFÙMÆ\u00175}\u000eBâi\\^Å7Z3ëÐÆNàF.\u00182Î\t\u0014=ImoÈØÜ?ÒÜÅmeè»CÅù=*CÒ\u0015/\tÅÍ3&{¬^=\u0012@ÿ\t\u0013N'\u0019·\u001f³Âä÷íh",
+    "mac": "320f069d55ca7f2fabd72a5f98889283"
+  },
+  {
+    "keyHex": "56e339a131c9f0c9dcc5125d4aba444ae911b136f08e05091ea3b864377797c9b001429ab91db81fa72e1ce72775b66f00b88b1ee9dc46c60d940925de2afaa0",
+    "message": "\u0014'q®\u0003sÍ==\u0010±ö.|¥UnßVbÛéðWlð\u001e+\u001cðÞÚ|¶ëï3À-IìC§-mÍÅ\u0013\u001dC¬Ö¼º.íEç'ÍéèÙ\"uøÓ«\u0004\b\b÷(Þú;è@X\u0015\fýÊ9\u001aÛ½QCý\b¼>uÖÎH\u00053þoF/äü]¼ÿÐm",
+    "mac": "b824a15e83d7d9ada2182714f9ace5ef"
+  },
+  {
+    "keyHex": "45a679c325ecf9a16432fd9aafd5b143eb05f285ee69df77ba149e937d0029bcc0bf801ab17c9d4f7e1a7a50f605ba77bb72d6690641dad18c178c259eb80733",
+    "message": "É]a\u0001E½\u001dÕ\u0005\u0018ì¥r\tß5\u000ewmpìL¹cùúz[Ú^0-\u0000wÄÙ74©ùâV«=Gú\u0016\u0004{pÙ\u001aKpULãµçì+×%0»í1J0z³E|è¹êÐÎ1É\u000bó]T¹Ý£ \u0006ªyuù&Xzxá)&ªÖ{\b´+bÏ\u0017\u0015ô÷0",
+    "mac": "7137e939dd38439772c7f26a3fcdc77b"
+  },
+  {
+    "keyHex": "72c6d09b801fcb5370908d4b6b399f72351c255f17964a79f4224f6fced93caa67cfbd9068644fff2b4dc7316fb5bff06e98f40f6f19cb30be62c1e91aec3501",
+    "message": "¾Mé\u0018d$7©ð!D\u0011KãýVØòsëiXSÉi5\u00042>`\f*\u001dÛU\u000bV²_á¡[½¾^\u001dîS\u0017læ2:H»±\u000e'iÒäfà\f®ôÐvÎ\u0010ÐÐ\u000bÐ-_<¤kÏúcrnh^å9æoÛê'³x>}ÂR\u0012{µ\u000fYóg&\u0003°µØ=ÛyÚ\u0002va*qÕÕ\u0010F\">[ñ§&¹w¹s\u0006uwF\"H\u001f¨M\u000b|QÍ.Gm\u0004èr\"\u0016©T\u0005\u0016C­¼¾\u001cÞîìËÞÑ\u0016\u0012©beTKu",
+    "mac": "38b2c8340d48326866f9e6e11a87c0e6"
+  },
+  {
+    "keyHex": "75be38780f5a3ab5b763c2500dd4f878fe4f4d834a4cafa9a7afc06b4d4d06342db2f23aceaeb5d2efb3a8cd5768f3132c4f568da1f6d374c270b2faf47f7dbc2eba24a63c8c26771b5f3fdfae6ce3f969b14dfbfc7b794019bafb8a63852b97337c79fe",
+    "message": "",
+    "mac": "a1d2d5d77797bee2005c3910112eebeb"
+  },
+  {
+    "keyHex": "98a7a0587cd30401be508a7484295332e42e1e94796a5087c24c3af50f18b824331b91cd9d5ee02832241a1f164a84f6adac1566821d28000f54435718b2e30dda53b5e2453a27ac430b877701fa63634ee868352337e8eec24938fbd73d1d784ada32cf",
+    "message": "",
+    "mac": "36c9b9d48891c773bc4b94b61f10130e"
+  },
+  {
+    "keyHex": "48af1e7d6fdbf2fa983daf0e4b2745e8e0f61311d9fbc6d06d229d9a4c2cb18db56218bf5f34a037192135b48cb560d9ea46544ed41100108afde8ed8106d466d2b06e1d7d3fb7397fb01a82ab60fde82d7d27eb145659061150270afb0d0ea085cfb29f",
+    "message": "øO*Z\u0019ûiêvÆ¢CJé\u000b)m÷)ï@ÏÿU*¯! ;´qØMÃC²tªKåðs#ÓÁ9a¼",
+    "mac": "a88ab46c937e5a94198509cec281602c"
+  },
+  {
+    "keyHex": "721e6cf66e223efdb9b6f4b72b26120f97bd183b9d3b1a2bb3be8331d1ceef5be1ed02166de188562a99dd771bb80482605b175d577a5e74fefcea2217f8b56ffc95e523c8b2df7854a97cd90550339139fd7a1561bdd5fd61e048089832f195060a73bd",
+    "message": "õØéy6WI\t\u0003]î±C?Ï\u0016\u0005.\tªÀ*Wó\u000eAø\u0019ø³>G\"Ké)y×å¥ø¯ÞAÉÐ",
+    "mac": "e3a3c3345e4081fb0ff190f86604fb8a"
+  },
+  {
+    "keyHex": "20092074cba4c50ec272e8885c2f852ae7e3b27d5d5e1b2d83501f73f34ec22db090e2813664991af2f163f38b3e97cb7956ce91177888c48cf513ec420a00bbf0541c4a5007fb57e43543ec56f25ff381a75a9941a0dcb11325bee836f109c6f8e61b95",
+    "message": "ÃÄ\u0016,Tu,·M.ÁÑaçkõGí>û\u0007Ð\\Øf\"ís\u0015L±Uåçík¾O\u0017 ëÒf¹\u0014\u001dúp",
+    "mac": "113b82dca68a3904fc0a42eb1af18ad3"
+  },
+  {
+    "keyHex": "0ca9f9c152a3ffee69bc8677d233e745e2159d510b9fe3e0b02ed971af99c6914ad92377f498a14c313a92438a1fe24f7fa02c4e433ac1e8893e3d87b3ba3fd82af032ed7b7f52535980404f3b2456d3291326350a8ef42ba6a2835604d2b010175a077c",
+    "message": " \u0001r)Øvÿªø`/¸ Aè/Ç\u0004å%ñ\u000eF×0©u«\rµ/\u0006\u0017qüIaGe\u0010\u0015\u0010dò\u001bB]M¼+$",
+    "mac": "332c0c0546cf72bcf1792c35d7546a8f"
+  },
+  {
+    "keyHex": "d036f59cb3026f51eb90f7aab941bdb535b98bc1ca49bd580f33c125113e832519a55b88e3057fdda7290be08cbeab8d3972ac62d399958e21be90afc7e877f25a0ff69fbe6a932b752fa649ebb01fe3268ac79163435df664e1af413a50c2475488e56e",
+    "message": "Ó¶Aç\u001ck\u001eÚ©%ü¤(nôéq­¤ºÓ\r\u0016I\u0014ñPRA1Åõ_É/\u0001®¾\u0010=a1§¯I³<É*â\u001d\u0018}ð.°",
+    "mac": "e7a74f9145c9e1772d0979b376f60d01"
+  },
+  {
+    "keyHex": "ff0720c0e15163dc2fbb38fb8d9926602d10fda0ce2c05ef63b59e1bf32f3f4ebdd858dc6309934934d9209f189ccdc5f3ca00d865b1fe4eca648a5d4465e7378e9b3a04c1fbabcef93c8b6ee24430bc9f21f85eaac0a6e067e9ea6d38c48843369fed67",
+    "message": "l½×\u0001fªïèz~¬\u0019þø%Kt\u0016\u001fí\u0004O\u0003\u00159TÅ7>aQ\f¿qø\u0014Êd\u0005¢\u0013Y\u0007Êf·^b~Ôj|ÉÃ+jPÜÎ9\u0006÷",
+    "mac": "ed29bbd93333e123f116157ab0b03354"
+  },
+  {
+    "keyHex": "5e70a93c0ac46d805a2247684afebd48b44b40e4c3fde89acc4754e4eef98b214e5e2bd48deaa3b075657e879cc3320eb47c77883a3bb89a2e96d842504f9993971451ece96ffe33689a140801f04791a9b611fc7f09c8db8c93bedb8751a7f0aae53b3c",
+    "message": "×\"öà´ÊZ\u0019äöÃ\u0016mÒÔtÎwä\u000eÀ³jiÀñ\u000e\u0011õft\\D½\u001a\u0017BUÂ üì\u0006Û5wP,öøª¸f³Õ3±¦èr®}\u0012Ç´[%¨Ñ\u0016GGû\u001cñ²'²æíòÓCÑs\tû'´Ê©x\u001bè.ZçÖ<",
+    "mac": "d7182038bd03a69cc9ea90d3b969a0bc"
+  },
+  {
+    "keyHex": "335e2c96e27df95180a087a3b9e737a2dc88b65a1b5aee1834f45493081f8873d8930ca1a8207b12e4a5bd7c35ad9021a1d8676727b3aa2368dde24d08e61ee9e5814e2beb14c0bc06320e5f5c892bc19c9a47e63c045e647e916659456eea2d59455ccd",
+    "message": "¹ÎZQ'Ó\u001baQ<¸¹!4uÆð\td·Gã(¹Lò4O\u0018tËdR¸ý\u0016]\u0016BL»\r`ù\u0001 Òq8\u0005A}{Ð\u001aÍË¬ÕQs\u0013`§-b\u0005Rh¦ÏmÉß_Y9*LÍÙ2êS½ÿb^,%ù¥\u001bÅî\u0005\u001eÈ\rcõ",
+    "mac": "fc9065dad4f5cd673040aacb40bb037a"
+  },
+  {
+    "keyHex": "367a66720d277d1b5985adcc24a313adf675e6df9daff6ec31f1f4f5b5b8129d26daefc04ebb3e6734e31a3410bb0eb5257e1647efc9b033c3690364d72f4eb4d6d1c0fe006f859fd8a6c8f975e4f8f082feeaf9882ff3c2fc6ed640ac6e37986a7382f2",
+    "message": "£Â\u001a¹!ë Ï\bÃÒìuÌ¶¡$MË\u0006Zgà1w)B}@ô_íÆÈòr¹tËz\u0013B\u0016ÃBÆ%Z_Seï\fNÛúF!'åaÈúöçgg\u0013Ãæ$Åª¸\u000ex¹\u000f­Ù\f[¤Üæ=\u001dj9VÔ u¡\u0011ä/ö",
+    "mac": "fa52f8ff0d7460248ca52f52a00b4ea5"
+  },
+  {
+    "keyHex": "b27f66e024233e961c30d7ea366827d622ecb15d1db573ac4f53b90e32bd0ef327cec9307485905a94118da6fab94693dda4c211cc820873508be1af9ab234251b6d4fb3369320503f042029282854505da074fd361effe7a8165d2b80f34d1210409dcc",
+    "message": "ý·ãÍ»:jè¹\t Ø\u0017´\u0013)Ôß®^_w4\u001d\u000e\u001c\u0012\u0017Ãq\u0012(²l0òïGiÄ\u0014ð®\u0018\u000f%Ê¹qOß;Z&¦w2jã´èìê@\u0006ñø(â¡\u001d}\u0011»\u001c¹ Ì¿9Ýý\u000b\u001c2§c®\u0004µZ^Í_5*adô \u0007*å\t±QG\u000b\u0002±îÛÇDØ",
+    "mac": "e6e776fcce9212974cf999b5609713c5"
+  },
+  {
+    "keyHex": "026a382df48526b01a6f5eaa97a536c90c505f4e9766fe050fc295e142991cbe9e0537eb826c6867ff7603e0e5081e98d2f40c260ce76e875d339917fdec254d64551bc3f523f92a4e977bcc3f125ff990651c792b1ca63bd005364df7a0a6512443cc45",
+    "message": "âÆ;*Ï6]ëÿ©¼ ³NÊÌ\nÙD\u001fZ+%úßòTÁØÈ1²gïÞ.Ç?+©\u001bw³P?\u001e\u000fñpÆþ­y\u0001Y%%\t½õ@Ø®h°\u001dR² ¥'ç4 ¨»\u0000\n\u0017¼!\u0015Çóêx\u0018µÏëbLOU\u001f\u0013Ú*Òíó]?(¾+^(v\rÎTçê\u0011â@ðU",
+    "mac": "e28d9efa0a3cdee2576452fdd8aca2df"
+  },
+  {
+    "keyHex": "681c86c10b53ae50bc945376deefe0a02b522b459eb14445de3f5d1638a5418a6df9bbcdf34c0d06e3de3160c2a6972fed2afc9ed9bf7355bfb1c89884e89364b74fb8e2fc58cae26a55fc97cce3302a7054db0d8ce0e24bd97e23ab7f6747e186c87cf0",
+    "message": "\u001eÔPMè\r¤ÅCÃ²ÏÿãÆvgå°ÊØm·\u001eKÍÄýmåÐjgk*¿,®¹º\"¦\u001bíü Rt\u0012âv¥lÿ'û\\\n\u0004\n/CkA »=#¨bC<5æ\u0016h¶Fcÿw4ÝÂ\u000b¸7S\tÕÓþ\u0006µRÞù\tn¢ãq]ZrÁ«çwIçdðÌ·t·B¾&PP\u0001 ÁÔ\u0012j½\u001aìüÇ'ñÀ>$èy7¯\u0001ê&u¿Ý;ïàBùØùô\u001dY\u0006\u000b#8|?2|=¬g­\u001d",
+    "mac": "f0032a6c4de0a2289c8660c75bcb4f3d"
+  },
+  {
+    "keyHex": "000102030405060708090a0b0c0d0e0f",
+    "message": "v1|0123456789abcdef|1|1798000000|signedbolus|1.5|30",
+    "mac": "92e46adcf1b0745b46bf896b7a1b8527"
+  },
+  {
+    "keyHex": "000102030405060708090a0b0c0d0e0f",
+    "message": "v1|0123456789abcdef|1|1798000000|signedbolus|1.5|30|fast",
+    "mac": "33ae8f69945e804afed5494f40ff351c"
+  },
+  {
+    "keyHex": "000102030405060708090a0b0c0d0e0f",
+    "message": "v1|0123456789abcdef|1|1798000000|signedbolus|1.5|30|medium",
+    "mac": "6483c483fe07b496644839d02c47bee6"
+  },
+  {
+    "keyHex": "000102030405060708090a0b0c0d0e0f",
+    "message": "v1|0123456789abcdef|1|1798000000|signedbolus|1.5|30|slow",
+    "mac": "57d13891ff6bfaefd336987a12cc23f6"
+  }
+]

@@ -1,0 +1,2735 @@
+[
+  {
+    "name": "data-full",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": 1.25,
+        "cob": 12,
+        "lastLoop": 1699999700000,
+        "closedLoop": 1,
+        "statusLine": "ISF\t3.0",
+        "readings": [
+          150,
+          148,
+          147,
+          146,
+          145,
+          144
+        ]
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "data-short",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": null,
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "data-extra-fields",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "data-mmol",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 7.8,
+        "delta": 0.2,
+        "direction": "Flat",
+        "units": "mmol/L",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "data-null-iob-cob",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "data-string-numbers",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": "142",
+        "delta": "-3",
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "data-float-glucose",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142.4,
+        "delta": -3.25,
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "data-missing-host",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": null,
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "data-null-host",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": null,
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "direction-0",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "DoubleDown",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "direction-1",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "SingleDown",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "direction-2",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "FortyFiveDown",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "direction-3",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "direction-4",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "FortyFiveUp",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "direction-5",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "SingleUp",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "direction-6",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "DoubleUp",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "direction-7",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "data-empty-array",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": null,
+        "delta": null,
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": null,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": null,
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "data-null",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": null,
+        "delta": null,
+        "direction": "NONE",
+        "units": "mg/dL",
+        "updated": 0,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": "Bad response",
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": null,
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "data-malformed",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": null,
+        "delta": null,
+        "direction": "NONE",
+        "units": "mg/dL",
+        "updated": 0,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": "Bad response",
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": null,
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "data-truncated",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": null,
+        "delta": null,
+        "direction": "NONE",
+        "units": "mg/dL",
+        "updated": 0,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": "Bad response",
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": null,
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "version-2",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": null,
+        "delta": null,
+        "direction": "NONE",
+        "units": "mg/dL",
+        "updated": 0,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": null,
+        "hostChange": null,
+        "newProtocol": 2,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [
+        [
+          "pattern",
+          [
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300
+          ]
+        ]
+      ],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "version-2-then-1",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": 0,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [
+        [
+          "pattern",
+          [
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300
+          ]
+        ]
+      ],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "host-change",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": [
+          "Loop",
+          "Trio"
+        ],
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [
+        [
+          "pattern",
+          [
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300
+          ]
+        ]
+      ],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "host-change-then-first-host-again",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 100,
+        "delta": -3,
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": [
+          "Loop",
+          "Trio"
+        ],
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [
+        [
+          "pattern",
+          [
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300
+          ]
+        ]
+      ],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "host-unnamed-then-named",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "alert-first-no-buzz",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 3,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "alert-changed-active",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 3,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [
+        [
+          "pattern",
+          [
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300
+          ]
+        ]
+      ],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "alert-changed-silent",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "alert-negative-event",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 1,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [
+        [
+          "pattern",
+          [
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300
+          ]
+        ]
+      ],
+      "nativeCalls": [
+        [
+          "alarmBeep"
+        ]
+      ],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "alert-unchanged-event",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 3,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "stale-transition",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": 1699999040000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": true,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [
+        [
+          "shortPulse"
+        ]
+      ],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "stale-then-fresh",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [
+        [
+          "shortPulse"
+        ]
+      ],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "configured-0",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": null,
+        "delta": null,
+        "direction": "NONE",
+        "units": "mg/dL",
+        "updated": 0,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": true,
+        "stale": false,
+        "host": null,
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "error-key",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": null,
+        "delta": null,
+        "direction": "NONE",
+        "units": "mg/dL",
+        "updated": 0,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": "Sensor failed",
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": null,
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "result-ok",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": null,
+        "delta": null,
+        "direction": "NONE",
+        "units": "mg/dL",
+        "updated": 0,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": null,
+        "hostChange": null,
+        "newProtocol": null,
+        "result": "signedbolus:ok",
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [
+        [
+          "longPulse"
+        ]
+      ],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "result-refused",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": null,
+        "delta": null,
+        "direction": "NONE",
+        "units": "mg/dL",
+        "updated": 0,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": null,
+        "hostChange": null,
+        "newProtocol": null,
+        "result": "carbs:refused:too soon",
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [
+        [
+          "doublePulse"
+        ]
+      ],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "command-findpebble",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": null,
+        "delta": null,
+        "direction": "NONE",
+        "units": "mg/dL",
+        "updated": 0,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": null,
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [
+        [
+          "pattern",
+          [
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300
+          ]
+        ]
+      ],
+      "nativeCalls": [
+        [
+          "findPebbleBeep"
+        ]
+      ],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "command-auth",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": null,
+        "delta": null,
+        "direction": "NONE",
+        "units": "mg/dL",
+        "updated": 0,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": null,
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": {
+        "sid": "0123456789abcdef",
+        "seq": 0
+      },
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "command-speaker",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": null,
+        "delta": null,
+        "direction": "NONE",
+        "units": "mg/dL",
+        "updated": 0,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": null,
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [
+        [
+          [
+            "COMMAND",
+            "speaker:on"
+          ]
+        ]
+      ],
+      "writeCount": 1
+    }
+  },
+  {
+    "name": "command-diagnostics",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": null,
+        "delta": null,
+        "direction": "NONE",
+        "units": "mg/dL",
+        "updated": 0,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": null,
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [
+        [
+          [
+            "DIAGNOSTICS",
+            "[2,1700000000000,100,1700000000000,1700000000000,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,2,31,0,0,0,45600,0,0,0,[0,0,0,0,0,0,0,0],0,0,0,0,0,0,0,0,[],0]"
+          ]
+        ]
+      ],
+      "writeCount": 1
+    }
+  },
+  {
+    "name": "unknown-command-ignored",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": null,
+        "delta": null,
+        "direction": "NONE",
+        "units": "mg/dL",
+        "updated": 0,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": null,
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "outbound-precedence",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": null,
+        "delta": null,
+        "direction": "NONE",
+        "units": "mg/dL",
+        "updated": 0,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": null,
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": true,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [
+        [
+          [
+            "DIAGNOSTICS",
+            "[2,1700000000000,100,1700000000000,1700000000000,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,2,31,0,0,0,45600,0,0,0,[0,0,0,0,0,0,0,0],0,0,0,0,0,0,0,0,[],0]"
+          ]
+        ],
+        [
+          [
+            "COMMAND",
+            "mute:30@1700000000"
+          ]
+        ]
+      ],
+      "writeCount": 2
+    }
+  },
+  {
+    "name": "write-failure-keeps-pending",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": null,
+        "delta": null,
+        "direction": "NONE",
+        "units": "mg/dL",
+        "updated": 0,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": null,
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": true,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 1
+    }
+  },
+  {
+    "name": "write-failure-then-writable-retries",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": null,
+        "delta": null,
+        "direction": "NONE",
+        "units": "mg/dL",
+        "updated": 0,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": null,
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [
+        [
+          [
+            "COMMAND",
+            "refresh"
+          ]
+        ]
+      ],
+      "writeCount": 2
+    }
+  },
+  {
+    "name": "write-failure-reopens-message",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [
+        [
+          [
+            "COMMAND",
+            "refresh"
+          ]
+        ]
+      ],
+      "writeCount": 2
+    }
+  },
+  {
+    "name": "suspend-then-writable",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "connected-event",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": null,
+        "delta": null,
+        "direction": "NONE",
+        "units": "mg/dL",
+        "updated": 0,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": null,
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "minute-during-warning",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": true,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": true,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": 2,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [
+        [
+          "pattern",
+          [
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300,
+            100,
+            50,
+            100,
+            300
+          ]
+        ]
+      ],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "minute-normal",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": true,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": true,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "helper-recommend-ok",
+    "variant": "lupedhelper",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": "amount",
+        "menuIndex": 0
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "helper-recommend-refused",
+    "variant": "lupedhelper",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": "bolus:refused:not allowed",
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": "result",
+        "menuIndex": 0
+      },
+      "bolusAuth": null,
+      "vibes": [
+        [
+          "doublePulse"
+        ]
+      ],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "helper-presets",
+    "variant": "lupedhelper",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": "presets",
+        "menuIndex": 0
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "helper-signed-bolus",
+    "variant": "lupedhelper",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "Flat",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": "sending",
+        "menuIndex": 0
+      },
+      "bolusAuth": {
+        "sid": "0123456789abcdef",
+        "seq": 1
+      },
+      "vibes": [
+        [
+          "shortPulse"
+        ]
+      ],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [
+        [
+          [
+            "COMMAND",
+            "signedbolus:1.5:30@1700000000#0123456789abcdef.1.d0aca3161eaa29a75de8fac527a8b0a3"
+          ]
+        ]
+      ],
+      "writeCount": 1
+    }
+  }
+]

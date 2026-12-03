@@ -1,0 +1,416 @@
+{
+  "domains": [
+    {
+      "units": "mg/dL",
+      "readings": [
+        142,
+        145,
+        140
+      ],
+      "domain": {
+        "minimum": 120,
+        "maximum": 165
+      }
+    },
+    {
+      "units": "mg/dL",
+      "readings": [
+        40
+      ],
+      "domain": {
+        "minimum": 40,
+        "maximum": 80
+      }
+    },
+    {
+      "units": "mg/dL",
+      "readings": [
+        400
+      ],
+      "domain": {
+        "minimum": 380,
+        "maximum": 400
+      }
+    },
+    {
+      "units": "mg/dL",
+      "readings": [
+        30,
+        450
+      ],
+      "domain": {
+        "minimum": 40,
+        "maximum": 400
+      }
+    },
+    {
+      "units": "mmol/L",
+      "readings": [
+        7.8,
+        7.9
+      ],
+      "domain": {
+        "minimum": 6.699999999999999,
+        "maximum": 9
+      }
+    },
+    {
+      "units": "mmol/L",
+      "readings": [
+        2
+      ],
+      "domain": {
+        "minimum": 2.2,
+        "maximum": 4.4
+      }
+    },
+    {
+      "units": "mmol/L",
+      "readings": [
+        25
+      ],
+      "domain": {
+        "minimum": 23.9,
+        "maximum": 22.2
+      }
+    }
+  ],
+  "points": [
+    {
+      "index": 0,
+      "count": 12,
+      "value": 142,
+      "minimum": 40,
+      "maximum": 400,
+      "point": {
+        "x": 8,
+        "y": 199
+      }
+    },
+    {
+      "index": 11,
+      "count": 12,
+      "value": 142,
+      "minimum": 40,
+      "maximum": 400,
+      "point": {
+        "x": 252,
+        "y": 199
+      }
+    },
+    {
+      "index": 5,
+      "count": 1,
+      "value": 142,
+      "minimum": 40,
+      "maximum": 400,
+      "point": {
+        "x": 252,
+        "y": 199
+      }
+    },
+    {
+      "index": 0,
+      "count": 12,
+      "value": 450,
+      "minimum": 40,
+      "maximum": 400,
+      "point": {
+        "x": 8,
+        "y": 138
+      }
+    },
+    {
+      "index": 0,
+      "count": 12,
+      "value": 20,
+      "minimum": 40,
+      "maximum": 400,
+      "point": {
+        "x": 8,
+        "y": 223
+      }
+    },
+    {
+      "index": 6,
+      "count": 12,
+      "value": 142,
+      "minimum": 2.2,
+      "maximum": 22.2,
+      "point": {
+        "x": 141,
+        "y": 138
+      }
+    }
+  ],
+  "freshness": [
+    {
+      "ageMs": 0,
+      "freshness": 0
+    },
+    {
+      "ageMs": 60000,
+      "freshness": 0
+    },
+    {
+      "ageMs": 360000,
+      "freshness": 0
+    },
+    {
+      "ageMs": 360001,
+      "freshness": 1
+    },
+    {
+      "ageMs": 960000,
+      "freshness": 1
+    },
+    {
+      "ageMs": 960001,
+      "freshness": 2
+    },
+    {
+      "ageMs": null,
+      "freshness": 2
+    }
+  ],
+  "formatting": [
+    {
+      "units": "mg/dL",
+      "glucose": 142,
+      "delta": -3,
+      "stale": false,
+      "glucoseText": "142",
+      "deltaText": "-3"
+    },
+    {
+      "units": "mg/dL",
+      "glucose": 142,
+      "delta": 0,
+      "stale": false,
+      "glucoseText": "142",
+      "deltaText": "0"
+    },
+    {
+      "units": "mg/dL",
+      "glucose": 142,
+      "delta": 5,
+      "stale": false,
+      "glucoseText": "142",
+      "deltaText": "+5"
+    },
+    {
+      "units": "mmol/L",
+      "glucose": 7.8,
+      "delta": 0.2,
+      "stale": false,
+      "glucoseText": "7.8",
+      "deltaText": "+0.2"
+    },
+    {
+      "units": "mmol/L",
+      "glucose": 7.85,
+      "delta": -0.25,
+      "stale": false,
+      "glucoseText": "7.8",
+      "deltaText": "-0.3"
+    },
+    {
+      "units": "mg/dL",
+      "glucose": null,
+      "delta": null,
+      "stale": false,
+      "glucoseText": "--",
+      "deltaText": "--"
+    },
+    {
+      "units": "mg/dL",
+      "glucose": 142,
+      "delta": -3,
+      "stale": true,
+      "glucoseText": "ERR",
+      "deltaText": ""
+    }
+  ],
+  "results": [
+    {
+      "result": "signedbolus:ok",
+      "text": [
+        "Bolus",
+        "done",
+        true
+      ]
+    },
+    {
+      "result": "signedforcedbolus:refused",
+      "text": [
+        "Bolus",
+        "refused",
+        false
+      ]
+    },
+    {
+      "result": "carbs:ok",
+      "text": [
+        "Carbs",
+        "done",
+        true
+      ]
+    },
+    {
+      "result": "mute:no key",
+      "text": [
+        "Mute",
+        "no key",
+        false
+      ]
+    },
+    {
+      "result": "override:failed",
+      "text": [
+        "Override",
+        "failed",
+        false
+      ]
+    },
+    {
+      "result": "temptarget:ignored",
+      "text": [
+        "Temp target",
+        "ignored",
+        false
+      ]
+    }
+  ],
+  "latency": [
+    {
+      "elapsed": 1,
+      "buckets": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "elapsed": 250,
+      "buckets": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "elapsed": 251,
+      "buckets": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "elapsed": 500,
+      "buckets": [
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "elapsed": 1000,
+      "buckets": [
+        2,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "elapsed": 2000,
+      "buckets": [
+        2,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "elapsed": 5000,
+      "buckets": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "elapsed": 10000,
+      "buckets": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "elapsed": 20000,
+      "buckets": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "elapsed": 20001,
+      "buckets": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}
