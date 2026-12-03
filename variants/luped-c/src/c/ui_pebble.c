@@ -28,6 +28,7 @@ typedef struct {
 typedef struct {
   GRect rect;
   uint16_t first, count;
+  uint16_t text;  // s_text_used when it began, to roll back
   bool pending;
 } Transaction;
 
@@ -121,6 +122,7 @@ static void begin_rect(GRect rect, bool full) {
   s_current = &s_transactions[s_transaction_count++];
   s_current->rect = rect;
   s_current->first = (uint16_t)s_command_count;
+  s_current->text = (uint16_t)s_text_used;
   s_current->count = 0;
   s_current->pending = false;
 }
@@ -138,6 +140,7 @@ void ui_end(void) {
     s_failed = true;
     if (s_current) {
       s_command_count = s_current->first;
+      s_text_used = s_current->text;
       s_transaction_count--;
     }
     s_current = NULL;
@@ -146,6 +149,7 @@ void ui_end(void) {
   if (s_current->rect.size.w <= 0 || s_current->rect.size.h <= 0) {
     // Nothing of it is on screen: drop it rather than leave it pending.
     s_command_count = s_current->first;
+    s_text_used = s_current->text;
     s_transaction_count--;
     s_current = NULL;
     return;

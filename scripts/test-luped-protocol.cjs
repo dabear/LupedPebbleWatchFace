@@ -208,6 +208,13 @@ scenario("direction-array", "luped", (api) => {
   return snapshot(api);
 });
 
+// A long history (PROTOCOL.md allows 12; the C port keeps up to 64) parses.
+scenario("data-64-readings", "luped", (api) => {
+  const readings = Array.from({ length: 64 }, (_, i) => 100 + i);
+  api.receive([["DATA", DATA({ 4: readings })]]);
+  return snapshot(api);
+});
+
 // An empty ERROR is stored (and later drawn as "Waiting for CGM").
 scenario("error-empty", "luped", (api) => {
   api.receive([["ERROR", ""]]);

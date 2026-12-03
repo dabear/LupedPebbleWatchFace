@@ -4,6 +4,7 @@
 #include "face.h"
 
 #include <math.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "jsnum.h"
@@ -500,11 +501,17 @@ void face_flush_outbound(void) {
     values[count++] = (MsgEntry){MSG_COMMAND, bolus ? F->bolus_command : "refresh"};
   else if (speaker)
     values[count++] = (MsgEntry){MSG_COMMAND, F->quiet_time ? "speaker:quiet" : "speaker:on"};
-  static char diagnostics[640];
-  if (F->telemetry_pending) {
-    diagnostics_snapshot(diagnostics, sizeof(diagnostics));
+  // Up to 5 buzzes with their events: room for string-valued events too. On
+  // the heap, once (the app image's static size is capped at 64 KB).
+  enum { DIAGNOSTICS_BYTES = 2048 };
+  static char *diagnostics;
+  if (F->telemetry_pending && !diagnostics) diagnostics = malloc(DIAGNOSTICS_BYTES);
+  if (F->telemetry_pending && diagnostics) {
+    diagnostics_snapshot(diagnostics, DIAGNOSTICS_BYTES);
     values[count++] = (MsgEntry){MSG_DIAGNOSTICS, diagnostics};
   }
+  // Only telemetry pending and no memory for it: nothing to send.
+  if (!count) return;
   if (plat_msg_write(values, count)) {
     diag_add(DIAG(outgoing_messages), 1);
     int64_t bytes = 0;
@@ -543,7 +550,7 @@ void face_flush_outbound(void) {
 
 static bool face_update_stale_state(int64_t now) {
   double updated = val_to_number(&F->state.updated);
-  double age = isfinite(updated) && updated > 0 ? fmax(0, (double)now - updated) : 0;
+  double age = isfinite(updated) && updated > 0 ? ((double)now - updated < 0 ? 0 : (double)now - updated) : 0;
   bool stale = age >= 15 * 60 * 1000;
   if (stale) {
     ensure_diagnostics_window();
@@ -635,12 +642,17 @@ static Direction direction_from(const JvPool *pool, const JVal *j) {
   return DIR_FLAT;
 }
 
-// One DATA message: returns false when it was dropped (newer protocol, other
-// host) so the caller continues with the next entry.
+// One DATA message. It returns early, leaving the state as it was, when the
+// message is dropped (newer protocol, another host) or unreadable. Its large
+// working values are static: the app stack is 4 KB on the watch.
 static void read_data(const char *text, bool *needs_full_draw, bool *received_data) {
-  static JVal nodes[64];
-  static char strings[640];
-  JvPool pool = {nodes, sizeof(nodes) / sizeof(nodes[0]), 0, strings, sizeof(strings), 0};
+  // On the heap, once: the app image's static size is capped at 64 KB.
+  enum { NODES = 128, STRINGS = 640 };
+  static JVal *nodes;
+  static char *strings;
+  if (!nodes) nodes = malloc(sizeof(JVal) * NODES);
+  if (!strings) strings = malloc(STRINGS);
+  JvPool pool = {nodes, nodes ? NODES : 0, 0, strings, strings ? STRINGS : 0, 0};
   JVal root;
   if (!jv_parse(&pool, text, strlen(text), &root) || root.type == JV_NULL || root.type == JV_UNDEFINED) {
     // JSON.parse threw, or values[0] of null did.
@@ -652,9 +664,9 @@ static void read_data(const char *text, bool *needs_full_draw, bool *received_da
     strcpy(F->state.error, "Bad response");
     return;
   }
-  JVal v[17];
+  static JVal v[17];
   for (int i = 0; i < 17; i++) v[i] = jv_index(&pool, &root, i);
-  Val version;
+  static Val version;
   val_from_json(&version, &pool, &v[0]);
   // A newer protocol may give these indexes other meanings.
   if (val_to_number(&version) > 1) {
@@ -670,7 +682,7 @@ static void read_data(const char *text, bool *needs_full_draw, bool *received_da
     val_number(&F->new_protocol, 0);
     *needs_full_draw = true;
   }
-  FaceState data;
+  static FaceState data;
   data = F->state;
   val_from_json(&data.glucose, &pool, &v[1]);
   val_from_json(&data.delta, &pool, &v[2]);
@@ -684,11 +696,11 @@ static void read_data(const char *text, bool *needs_full_draw, bool *received_da
       data.readings[data.reading_count++] = val_to_number(&item);
     }
   }
-  Val mmol;
+  static Val mmol;
   val_from_json(&mmol, &pool, &v[5]);
   data.mmol = val_truthy(&mmol);
   val_from_json(&data.updated, &pool, &v[6]);
-  Val full;
+  static Val full;
   val_from_json(&full, &pool, &v[7]);
   data.full_screen = val_truthy(&full);
   val_from_json(&data.host_alert_state, &pool, &v[8]);
@@ -701,7 +713,7 @@ static void read_data(const char *text, bool *needs_full_draw, bool *received_da
   val_from_json(&data.status_line, &pool, &v[14]);
   // The first host named is the one this run follows; a different one later
   // stops the data until the face restarts.
-  Val host;
+  static Val host;
   val_from_json(&host, &pool, &v[15]);
   if (!val_nullish(&host) && val_nullish(&F->host))
     F->host = host;
@@ -727,7 +739,7 @@ static void read_data(const char *text, bool *needs_full_draw, bool *received_da
     signature = fnv(fnv(signature, "direction"), names[data.direction]);
   }
   {
-    char readings[VAL_TEXT * 8];
+    static char readings[VAL_TEXT * 8];
     if (jv_truthy(&v[4]))
       jv_stringify(&pool, &v[4], readings, sizeof(readings));
     else

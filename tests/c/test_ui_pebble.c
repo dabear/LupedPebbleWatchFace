@@ -234,6 +234,27 @@ int main(void) {
   render_pass();
   EXPECT_LOG("rect 0 0 5 5 clip 0 0 5 5;");
 
+  // A failed frame gives back its text bytes too: with a frame still queued,
+  // a failed text-heavy frame must not leave the next one without room.
+  {
+    char line[1001];
+    memset(line, 'x', 1000);
+    line[1000] = 0;
+    ui_begin(0, 0, 5, 5);
+    ui_fill_rect(0, 0, 0, 5, 5);
+    ui_end();
+    ui_begin(0, 10, 5, 5);
+    ui_draw_text(line, UI_FONT_GOTHIC_REGULAR_14, 0, 0, 10);
+    for (int i = 0; i < 400; i++) ui_fill_rect(0, 0, 10, 1, 1);
+    ui_end();
+    assert(ui_failed());
+    ui_begin(0, 20, 5, 5);
+    ui_draw_text(line, UI_FONT_GOTHIC_REGULAR_14, 0, 0, 20);
+    ui_end();
+    assert(!ui_failed());
+    render_pass();
+  }
+
   ui_pebble_deinit();
   puts("ui_pebble: display list and clip layers OK");
   return 0;

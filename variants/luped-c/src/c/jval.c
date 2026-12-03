@@ -1,15 +1,18 @@
 #include "jval.h"
 
 #include <math.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "jsnum.h"
 
 #define JV_MAX_DEPTH 32
-#define JV_SCRATCH 48
+// Elements of every array still open: DATA's 17 plus a 64-reading history fit.
+#define JV_SCRATCH 96
 
-// Elements of the arrays being parsed, before they move to the pool.
-static JVal scratch[JV_SCRATCH];
+// Elements of the arrays being parsed, before they move to the pool. On the
+// heap, once: the watch app image's static size is capped at 64 KB.
+static JVal *scratch;
 
 typedef struct {
   JvPool *pool;
@@ -135,7 +138,7 @@ static bool parse_number(Parser *ps, JVal *v) {
 static bool parse_value(Parser *ps, JVal *v);
 
 static bool push(Parser *ps, const JVal *v) {
-  if (ps->top >= JV_SCRATCH) return false;
+  if (!scratch || ps->top >= JV_SCRATCH) return false;
   scratch[ps->top++] = *v;
   return true;
 }
@@ -220,6 +223,7 @@ static bool parse_value(Parser *ps, JVal *v) {
 }
 
 bool jv_parse(JvPool *pool, const char *text, size_t len, JVal *root) {
+  if (!scratch) scratch = malloc(sizeof(JVal) * JV_SCRATCH);
   pool->used = 0;
   pool->strused = 0;
   Parser ps = {pool, text, text + len, 0, 0};

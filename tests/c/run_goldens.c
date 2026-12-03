@@ -238,9 +238,9 @@ static void receive_number(MsgKey key, double number) {
 // DATA(overrides): [version, glucose, delta, trend, history, mmol, updated,
 // fullScreen, alert level, alert event, iob, cob, lastLoop, closedLoop,
 // statusLine, host]; each override is "index=json".
-static char data_buffer[1024];
+static char data_buffer[4096];
 static const char *DATA(const char *const *overrides, int count) {
-  char fields[16][128] = {"1", "142", "-3", "3", "[]", "0", "1700000000000", "0", "0", "1",
+  char fields[16][512] = {"1", "142", "-3", "3", "[]", "0", "1700000000000", "0", "0", "1",
                           "null", "null", "null", "null", "null", "\"Loop\""};
   for (int i = 0; i < count; i++) {
     int index = atoi(overrides[i]);
@@ -412,6 +412,16 @@ static void protocol_scenarios(void) {
   started_face();
   receive1(MSG_DATA, DATA_N("3=[4]"));
   snapshot("direction-array");
+
+  started_face();
+  {
+    char override[600] = "4=[";
+    for (int i = 0; i < 64; i++) snprintf(override + strlen(override), sizeof(override) - strlen(override), "%s%d", i ? "," : "", 100 + i);
+    strcat(override, "]");
+    const char *const overrides[] = {override};
+    receive1(MSG_DATA, DATA(overrides, 1));
+  }
+  snapshot("data-64-readings");
 
   started_face();
   receive1(MSG_ERROR, "");

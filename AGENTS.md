@@ -17,6 +17,7 @@
 
 - Status and plan: `C_PORT_IMPLEMENTATION.md`. Same UUID as Luped, so installing one replaces the other. Build with `pebble build` inside `variants/luped-c` (seconds; no Moddable stage). After changing `variants/luped/watchface-config.json` run `node scripts/gen-c-config.cjs` (`npm test` fails on a stale `config.h`).
 - `npm test` builds `tests/c/run_goldens.c` with the host `cc` and requires the Luped goldens to match exactly; behaviour changes go into `main.js.in` and the C together.
+- The watch app stack is 4 KB (PebbleOS `app_manager.c`): keep large locals static or on the heap, and check with the SDK's `arm-none-eabi-gcc -fstack-usage`.
 - Keep portable modules free of `pebble.h`, float `printf` and libm beyond `floor`/`sqrt`/`fabs` (`pow`/`log10`/`fmod` alone pushed the image over the cap). The app image (`.text + .data + .bss`) must stay under 64 KB: put large buffers on the heap (`malloc` in init), as the display list and inbox copy are.
 - Text placement needs `fonts_get_font_cap_offset`, which the SDK lacks: PebbleOS computes `max_height * 22 / 100` (`~/code/_research/PebbleOS/fw/applib/fonts/fonts.c`).
 - AppMessage writability follows `connection_service_peek_pebblekit_connection` and the `pebblekit_connection_handler` (the phone app's own session carries a JS-free face's messages), not the Pebble app connection. `time_ms` can step backwards within a second; `plat_now_ms` holds time monotonic.
@@ -52,7 +53,7 @@
 
 ## Test builds and state machines
 
-- `npm test` runs `scripts/test-luped-signing.cjs`, `test-luped-warnings.cjs` and `test-luped-states.cjs`. `STATE_MACHINES.md` lists every state machine with invariants and transitions; update it with any new state, transition or timeout, and a regression test must fail on the code before its fix.
+- `npm test` runs `scripts/test-luped-signing.cjs`, `test-luped-warnings.cjs`, `test-luped-states.cjs`, the golden tests `test-luped-vectors.cjs`, `test-luped-render.cjs` and `test-luped-protocol.cjs`, and `test-luped-c.cjs` (the C port; skipped without a host `cc`). `STATE_MACHINES.md` lists every state machine with invariants and transitions; update it with any new state, transition or timeout, and a regression test must fail on the code before its fix.
 - `demoTestOnly` (publishing refuses it) gives a phone-free build: sample `DATA` and a test bolus key at startup, always connected, each request answered `<action>:ok` after 3 s. Set it only for the build, then back to false. Feed other data with `demoReceive(this, [["DATA", …]])` from a temporary fixture.
 - `pebble emu-bt-connection --connected no` doesn't reach the app; call `setPhoneConnected(false)` from a temporary fixture.
 - Never leave sample data, forced `configured`/`fullScreen`, fixtures or diagnostic rendering in production source or in `build/`.

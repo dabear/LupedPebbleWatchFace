@@ -89,8 +89,8 @@ double val_to_number(const Val *v) {
       return js_parse_number(v->text, strlen(v->text), &ok);
     }
     case JV_ARRAY:
-      // Number([]) is 0, Number([n]) is n; longer arrays are NaN.
-      if (strcmp(v->text, "[]") == 0) return 0;
+      // Number([]) and Number([null]) are 0, Number([n]) is n; longer arrays are NaN.
+      if (strcmp(v->text, "[]") == 0 || strcmp(v->text, "[null]") == 0) return 0;
       {
         size_t len = strlen(v->text);
         if (len > 2 && strchr(v->text + 1, ',') == NULL && v->text[1] != '[') {
@@ -131,11 +131,16 @@ int val_to_string(const Val *v, char *out, size_t cap) {
     case JV_OBJECT:
       return put(out, cap, "[object Object]");
     case JV_ARRAY: {
-      // String([1, "a"]) is "1,a": the JSON text without brackets and quotes
-      // (good enough for the flat arrays a host could send by mistake).
+      // String([1, "a", null]) is "1,a,": the JSON text without brackets and
+      // quotes, null as empty (good enough for the flat arrays a host could
+      // send by mistake).
       size_t n = 0;
       for (const char *s = v->text; *s; s++) {
         if (*s == '[' || *s == ']' || *s == '"') continue;
+        if (strncmp(s, "null", 4) == 0 && (s[-1] == '[' || s[-1] == ',') && (s[4] == ',' || s[4] == ']')) {
+          s += 3;
+          continue;
+        }
         if (n + 1 < cap) out[n] = *s;
         n++;
       }

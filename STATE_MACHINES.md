@@ -181,6 +181,49 @@ Invariants
 - The screen drawn and the screen the buttons act on are the same (Issue 2).
 - The wheel timer runs only while the effective view is sending, asking or presetAsking.
 
+## 10. C port: phone link write gate (Luped C)
+
+`variants/luped-c/src/c/pebble_main.c`, standing in for Alloy's `Message`.
+
+- **States:** `ready` (the phone's first message has arrived) and `writable`
+  (the outbox may be written).
+- **Start:** `ready = false`. The app sends `15025 = 1` and writes nothing else
+  until the phone's first message.
+- **First inbound message:** `ready = true`. If the phone app's own session
+  (the PebbleKit connection) is up, `writable` becomes true 1 ms later and the
+  face hears onWritable.
+- **A write:** needs `ready && writable` and a message that fits the outbox.
+  It then sets `writable = false`.
+- **Sent or failed callback:** `writable = true`, then onWritable.
+- **Phone app session closes:** `writable = false`, onSuspend, then the
+  `connected` event. **Opens:** `writable = ready`, then onWritable and the
+  `connected` event.
+- **Pebble app session:** closing it suspends the face (its connection state
+  is `watch.connected.app`) without touching `writable`. Opening it re-checks
+  `writable = ready && phone app session up`.
+- **Reopen** (`plat_msg_reopen`, after a failed write, at most every 30 s):
+  `writable = ready && phone app session up`.
+- **Invariant:** a request stays pending until a write succeeds.
+
+## 11. C port: display list (Luped C)
+
+`variants/luped-c/src/c/ui_pebble.c`, standing in for Poco's immediate drawing.
+
+- **Transactions:** each `begin()…end()` becomes a transaction, clipped to the
+  screen, in one of 8 clip layers. On `end()` it is pending until the layer's
+  update proc replays it.
+- **Reset:** when every transaction is drawn, the next `begin()` starts the
+  pool over.
+- **`begin()` with no rectangle (a full repaint):** first drops every queued
+  transaction not yet drawn.
+- **Rejected:** an empty transaction is dropped. One that overflows the pool
+  (8 transactions, 320 commands, 1,536 text bytes) is rolled back (its
+  commands and text) and logged, and `ui_failed()` reports it. The face then
+  treats it as Poco's exception: `recoverRender`, and in `drawMinuteNow` a
+  stop before later patches and cached widths.
+- **System redraws** (no new transaction) draw nothing; the framebuffer keeps
+  its pixels.
+
 ## Issues
 
 Ranked by impact. Each was reachable in the code before the fix, and each has a regression test that fails on the old code.

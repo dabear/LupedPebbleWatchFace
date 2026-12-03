@@ -80,6 +80,27 @@ Deviations from the plan, and why:
   - Emulator A/B after these: graph and Large Glucose on both platforms are
     pixel-identical to JS (one Time 2 pair differed only in the footer clock,
     which ticked between shots).
+- Second review round (code-review at medium effort, plus a Haiku review):
+  - `read_data` used about 2.9 KB of the 4 KB app stack: its large locals are
+    now static (`-fstack-usage`: 2,936 → 544 bytes), and so are `graph`'s
+    points.
+  - The JSON node pool, parser scratch and diagnostics text moved to the heap,
+    allocated once, to keep the image at 52 KB of the 64 KB cap. The pool
+    takes DATA with a 64-reading history (new golden `data-64-readings`).
+  - The Pebble app reconnecting re-checks writability.
+  - A failed transaction rolls back its text bytes, and a failed minute patch
+    stops the redraw before later patches and cached widths.
+  - Two smaller fixes: `outbox_send` failures are logged and close the gate,
+    and `Number([null])` / `String([null])` match JS.
+  - Emulator after these: three of four comparisons are pixel-identical. The
+    fourth differs in clock and loop age, which ticked between shots; there
+    the JS build showed "1m" for a 2-minute-old loop, so Alloy has the same
+    clock quirk.
+  - Rejected: `event.date` for minute time (Alloy's tick also uses the
+    handler's `new Date()`), and the layer-bounds sign (confirmed by the
+    emulator and `test_ui_pebble`).
+  - Known limits: readings beyond 64 are dropped (PROTOCOL.md allows 12), and
+    strings compare and keep their first 63 bytes.
 - `resize` stays on `.change` (every frame of the unobstructed-area
   animation), as Alloy subscribes it; `.did_change` would redraw once, a
   battery saving to decide on deliberately.

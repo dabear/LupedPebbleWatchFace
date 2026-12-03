@@ -118,6 +118,16 @@ for (const [name, sources] of [
   );
 }
 
+// The face's failure paths, against the recording host with injected failures.
+execFileSync(
+  build("test_face_failures", [
+    ...PORTABLE,
+    path.join(TESTS, "host.c"),
+    path.join(TESTS, "test_face_failures.c"),
+  ]),
+  { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"] }
+);
+
 const runner = build("run_goldens", [
   ...PORTABLE,
   path.join(TESTS, "host.c"),

@@ -180,7 +180,10 @@ bool plat_msg_write(const MsgEntry *entries, int count) {
   // Check the size first: a dictionary write that fails after
   // app_message_outbox_begin leaves the outbox begun, and every later begin
   // fails. (Dictionary header 1 byte, 7 per tuple, the string with its NUL.)
-  uint32_t size = 1;
+  // The send's limit is the outbox less its header (command, transaction id,
+  // UUID): keep a margin, as app_message_outbox_send would refuse it after
+  // begin and leave the outbox begun.
+  uint32_t size = 1 + 32;
   for (int i = 0; i < count; i++) size += 7 + strlen(entries[i].value) + 1;
   if (size > s_outbox_size) {
     APP_LOG(APP_LOG_LEVEL_WARNING, "Message of %lu bytes exceeds the outbox", (unsigned long)size);
@@ -189,7 +192,12 @@ bool plat_msg_write(const MsgEntry *entries, int count) {
   DictionaryIterator *iter;
   if (app_message_outbox_begin(&iter) != APP_MSG_OK) return false;
   for (int i = 0; i < count; i++) dict_write_cstring(iter, MESSAGE_KEYS[entries[i].key], entries[i].value);
-  if (app_message_outbox_send() != APP_MSG_OK) return false;
+  AppMessageResult sent = app_message_outbox_send();
+  if (sent != APP_MSG_OK) {
+    APP_LOG(APP_LOG_LEVEL_WARNING, "app_message_outbox_send failed: %d", (int)sent);
+    s_writable = false;
+    return false;
+  }
   s_writable = false;
   return true;
 }
@@ -303,11 +311,13 @@ static void start_messaging(void) {
 // The Pebble app's session (watch.connected.app, the face's connection state).
 // Alloy's comm-session event suspends the link when a session closes, and its
 // "connected" event follows either session.
+// Writability stays with the phone app's session; the Pebble app's coming
+// back re-checks it (Alloy's updateActive on the system session's open).
 static void pebble_app_connection(bool connected) {
-  if (!connected) {
-    s_writable = false;
+  if (connected)
+    s_writable = s_ready && app_session_up();
+  else
     face_on_suspend();
-  }
   face_on_connected();
 }
 

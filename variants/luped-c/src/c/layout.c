@@ -306,7 +306,8 @@ static void graph(double x, double y, double width, double height) {
     double right = js_min(bounds.x + bounds.width, radius + halves[1]);
     plot = (Bounds){left, bounds.y, js_max(1, right - left), bounds.height};
   }
-  double xs[MAX_READINGS], ys[MAX_READINGS];
+  // Static: 1 KB of points is a quarter of the 4 KB app stack.
+  static double xs[MAX_READINGS], ys[MAX_READINGS];
   for (int i = 0; i < n; i++) graph_point(F->state.readings[i], i, n, &plot, minimum, maximum, &xs[i], &ys[i]);
   for (int i = 1; i < n; i++) ui_draw_line(xs[i - 1], ys[i - 1], xs[i], ys[i], C_GRAPH, 3);
   for (int i = 0; i < n; i++) {
@@ -807,38 +808,38 @@ void layout_draw_minute_now(bool has_date, int64_t date_ms) {
     // Repaint just the patches in the ring's black bottom.
     c.cx = shr1(width);
     c.cy = ui_height() >> 1;
-    if (clock_changed) invalidated += redraw(c.cx - 52, 104, R_ROUND_CLOCK, &c, c.cy + 50, 30, C_INK);
-    if (connection_changed) invalidated += redraw(c.cx + 52, 24, R_ROUND_CONN, &c, c.cy + 50, 24, C_INK);
-    if (date_changed) invalidated += redraw(c.cx - 62, 58, R_ROUND_DATE, &c, c.cy + 78, 22, C_INK);
-    if (battery_changed) invalidated += redraw(c.cx + 4, 58, R_ROUND_BATTERY, &c, c.cy + 78, 22, C_INK);
+    if (clock_changed) { invalidated += redraw(c.cx - 52, 104, R_ROUND_CLOCK, &c, c.cy + 50, 30, C_INK); if (ui_failed()) goto failed; }
+    if (connection_changed) { invalidated += redraw(c.cx + 52, 24, R_ROUND_CONN, &c, c.cy + 50, 24, C_INK); if (ui_failed()) goto failed; }
+    if (date_changed) { invalidated += redraw(c.cx - 62, 58, R_ROUND_DATE, &c, c.cy + 78, 22, C_INK); if (ui_failed()) goto failed; }
+    if (battery_changed) { invalidated += redraw(c.cx + 4, 58, R_ROUND_BATTERY, &c, c.cy + 78, 22, C_INK); if (ui_failed()) goto failed; }
   }
   bool graph_ring = ui_round() && !F->state.full_screen && F->has_status_ring;
   if (graph_ring) {
     double rcx = F->ring_cx, rcy = F->ring_cy, rr = F->ring_radius;
-    if (date_changed) invalidated += redraw(rcx - rr - 44, 44, R_GRAPH_DATE, &c, rcy - 20, 17, C_PALE);
-    if (battery_changed) invalidated += redraw(rcx - rr - 44, 44, R_GRAPH_BATTERY, &c, rcy - 2, 17, C_PALE);
+    if (date_changed) { invalidated += redraw(rcx - rr - 44, 44, R_GRAPH_DATE, &c, rcy - 20, 17, C_PALE); if (ui_failed()) goto failed; }
+    if (battery_changed) { invalidated += redraw(rcx - rr - 44, 44, R_GRAPH_BATTERY, &c, rcy - 2, 17, C_PALE); if (ui_failed()) goto failed; }
   }
-  if (date_changed && !round_full && !graph_ring) invalidated += redraw(0, 58, R_DATE, &c, footer_y, footer_height, C_INK);
+  if (date_changed && !round_full && !graph_ring) { invalidated += redraw(0, 58, R_DATE, &c, footer_y, footer_height, C_INK); if (ui_failed()) goto failed; }
   if (clock_changed && !round_full) {
     double clock_width = ui_text_width(clock, FONT_FOOTER);
     // Clear the wider of the old and new clock.
     double previous = fs->clock_width;
     double clear_width = (clock_width > previous ? clock_width : previous) + 2;
     double clear_x = js_round(width / 2 - clear_width / 2);
-    invalidated += redraw(clear_x, clear_width, R_CLOCK, &c, footer_y, footer_height, C_INK);
+    { invalidated += redraw(clear_x, clear_width, R_CLOCK, &c, footer_y, footer_height, C_INK); if (ui_failed()) goto failed; }
     fs->clock_width = clock_width;
   }
   if (battery_changed && !round_full && !graph_ring) {
     double battery_width = ui_text_width(battery, FONT_LABEL);
     double clear_width = (battery_width > fs->battery_width ? battery_width : fs->battery_width) + 2;
     c.battery_left = width - 5 - battery_width;
-    invalidated += redraw(width - 5 - clear_width, clear_width, R_BATTERY, &c, footer_y, footer_height, C_INK);
+    { invalidated += redraw(width - 5 - clear_width, clear_width, R_BATTERY, &c, footer_y, footer_height, C_INK); if (ui_failed()) goto failed; }
     fs->battery_width = battery_width;
   }
   if (connection_changed && !round_full) {
     double clock_width = ui_text_width(clock, FONT_FOOTER);
     c.indicator_x = js_round((width + clock_width) / 2) + 4;
-    invalidated += redraw(c.indicator_x, 18, R_CONN, &c, footer_y, footer_height, C_INK);
+    { invalidated += redraw(c.indicator_x, 18, R_CONN, &c, footer_y, footer_height, C_INK); if (ui_failed()) goto failed; }
   }
   // The loop age changes every minute; a change in freshness also dims or
   // brightens IOB/COB, so that one redraws the whole face.
@@ -855,18 +856,15 @@ void layout_draw_minute_now(bool has_date, int64_t date_ms) {
       }
       ui_end();
       invalidated += (int64_t)width * 17;
+      if (ui_failed()) goto failed;
     } else {
       ui_begin(width - 45, 4, 45, 24);
       ui_fill_rect(C_PALE, width - 45, 4, 45, 24);
       draw_loop_ring(width - 42, 10, C_PALE, C_INK);
       ui_end();
       invalidated += 45 * 24;
+      if (ui_failed()) goto failed;
     }
-  }
-  if (ui_failed()) {
-    face_record_draw(false, started_at, invalidated);
-    face_recover_render();
-    return;
   }
   if (check_minute) {
     strcpy(fs->clock, clock);
@@ -877,4 +875,10 @@ void layout_draw_minute_now(bool has_date, int64_t date_ms) {
   fs->connected = F->is_connected;
   face_record_draw(false, started_at, invalidated);
   F->render_retry_count = 0;
+  return;
+failed:
+  // Like the JavaScript's catch: stop at the failed patch, before the cached
+  // widths and texts move on, and retry.
+  face_record_draw(false, started_at, invalidated);
+  face_recover_render();
 }
