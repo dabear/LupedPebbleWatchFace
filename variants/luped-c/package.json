@@ -12,7 +12,7 @@
     "loop"
   ],
   "pebble": {
-    "displayName": "Luped CGM",
+    "displayName": "Luped CGM (C)",
     "uuid": "bf32924c-4839-449e-9e56-ee190249acb2",
     "projectType": "native",
     "sdkVersion": "3",

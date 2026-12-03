@@ -373,6 +373,7 @@ static void window_unload(Window *window) {
 }
 
 static void init(void) {
+  APP_LOG(APP_LOG_LEVEL_INFO, "Luped CGM, plain-C build (variants/luped-c)");
   s_window = window_create();
   // No background fill: what no transaction repaints keeps its pixels.
   window_set_background_color(s_window, GColorClear);
