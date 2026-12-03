@@ -323,6 +323,13 @@ void face_request_render(int priority, uint32_t delay, bool has_date, int64_t da
 void face_draw(void) { face_request_render(3, 0, false, 0); }
 
 void face_recover_render(void) {
+  if (ui_take_lost()) {
+    // Frames queued while the window couldn't render were dropped (the C
+    // port's display list; Poco would have drawn them into the framebuffer):
+    // repaint everything, and don't count this against the single retry.
+    F->has_rendered_configured_face = false;
+    F->render_retry_count = 0;
+  }
   diag_add(DIAG(render_failures), 1);
   F->render_retry_count += 1;
   if (F->render_retry_count > 1) return;
@@ -517,6 +524,11 @@ void face_flush_outbound(void) {
     int64_t bytes = 0;
     for (int i = 0; i < count; i++) bytes += (int64_t)strlen(KEY_NAMES[values[i].key]) + (int64_t)strlen(values[i].value);
     diag_add(DIAG(outgoing_bytes), bytes);
+    F->last_write.bolus = bolus;
+    if (bolus) strcpy(F->last_write.bolus_command, F->bolus_command);
+    F->last_write.speaker = speaker;
+    F->last_write.refresh = !bolus && !speaker && F->refresh_pending;
+    F->last_write.telemetry = F->telemetry_pending;
     if (bolus)
       F->has_bolus_command = false;
     else if (speaker)
@@ -544,6 +556,21 @@ void face_flush_outbound(void) {
   }
   // Keep the request pending: onWritable retries it.
   diag_add(DIAG(refresh_deferred), 1);
+}
+
+// The phone app's session was gone when the last write went out (its send
+// failed: not connected, or no answer). In Alloy that write would have thrown,
+// leaving the request pending; put it back, unless a newer one replaced it.
+void face_on_send_failed(void) {
+  LastWrite *w = &F->last_write;
+  if (w->bolus && !F->has_bolus_command) {
+    F->has_bolus_command = true;
+    strcpy(F->bolus_command, w->bolus_command);
+  }
+  if (w->speaker) F->speaker_report_pending = true;
+  if (w->refresh) F->refresh_pending = true;
+  if (w->telemetry) F->telemetry_pending = true;
+  memset(w, 0, sizeof(*w));
 }
 
 // Glucose alarms

@@ -39,7 +39,7 @@ static Command *s_commands;
 static int s_command_count;
 static char *s_text;
 static int s_text_used;
-static bool s_open, s_failed, s_overflow;
+static bool s_open, s_failed, s_overflow, s_lost;
 static Transaction *s_current;
 static GSize s_size;
 static GFont s_fonts[UI_FONT_COUNT];
@@ -71,6 +71,12 @@ static GFont font_for(UiFont font) {
 int ui_width(void) { return s_size.w; }
 int ui_height(void) { return s_size.h; }
 bool ui_round(void) { return PBL_IF_ROUND_ELSE(true, false); }
+bool ui_take_lost(void) {
+  bool lost = s_lost;
+  s_lost = false;
+  return lost;
+}
+
 bool ui_failed(void) {
   bool failed = s_failed;
   s_failed = false;
@@ -100,7 +106,7 @@ static void begin_rect(GRect rect, bool full) {
   if (!s_open && full) {
     for (int i = 0; i < s_transaction_count; i++) {
       s_transactions[i].pending = false;
-      layer_set_hidden(s_layers[i], true);
+      if (s_layers[i]) layer_set_hidden(s_layers[i], true);
     }
   }
   if (!s_open && all_drawn()) {
@@ -112,6 +118,17 @@ static void begin_rect(GRect rect, bool full) {
   s_open = true;
   s_overflow = false;
   if (s_transaction_count == UI_TRANSACTIONS) {
+    // Every layer holds a frame not yet drawn: the window isn't rendering
+    // (a pop-up covers it). Drop them all, fail this one, and let the face
+    // repaint the whole screen, which then fits.
+    for (int i = 0; i < s_transaction_count; i++) {
+      s_transactions[i].pending = false;
+      if (s_layers[i]) layer_set_hidden(s_layers[i], true);
+    }
+    s_transaction_count = 0;
+    s_command_count = 0;
+    s_text_used = 0;
+    s_lost = true;
     s_overflow = true;
     s_current = NULL;
     return;
@@ -156,6 +173,15 @@ void ui_end(void) {
   }
   int index = (int)(s_current - s_transactions);
   Layer *layer = s_layers[index];
+  if (!layer) {
+    // No memory for this layer at start: the frame can't be shown.
+    s_failed = true;
+    s_command_count = s_current->first;
+    s_text_used = s_current->text;
+    s_transaction_count--;
+    s_current = NULL;
+    return;
+  }
   GRect r = s_current->rect;
   layer_set_frame(layer, r);
   // Draw in screen coordinates: the drawing box starts at the screen's origin.
@@ -283,6 +309,7 @@ void ui_pebble_init(Layer *root) {
   s_size = layer_get_bounds(root).size;
   for (int i = 0; i < UI_TRANSACTIONS; i++) {
     s_layers[i] = layer_create_with_data(GRect(0, 0, 0, 0), sizeof(int));
+    if (!s_layers[i]) continue;  // ui_end then fails the transactions it would hold
     *(int *)layer_get_data(s_layers[i]) = i;
     layer_set_update_proc(s_layers[i], update_proc);
     layer_set_hidden(s_layers[i], true);
@@ -291,7 +318,8 @@ void ui_pebble_init(Layer *root) {
 }
 
 void ui_pebble_deinit(void) {
-  for (int i = 0; i < UI_TRANSACTIONS; i++) layer_destroy(s_layers[i]);
+  for (int i = 0; i < UI_TRANSACTIONS; i++)
+    if (s_layers[i]) layer_destroy(s_layers[i]);
   free(s_commands);
   free(s_text);
 }

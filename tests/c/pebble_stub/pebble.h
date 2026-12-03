@@ -77,3 +77,9 @@ void graphics_draw_text(GContext *ctx, const char *text, GFont font, GRect box, 
 void graphics_draw_line(GContext *ctx, GPoint p0, GPoint p1);
 void graphics_fill_radial(GContext *ctx, GRect rect, GOvalScaleMode mode, uint16_t inset, int32_t from, int32_t to);
 void graphics_fill_rect(GContext *ctx, GRect rect, uint16_t radius, GCornerMask corners);
+
+// Test hooks (pebble_stub.c).
+extern char stub_log[16384];
+extern char stub_texts[4096];
+Layer *stub_root(int width, int height);  // the window's root layer, emptied
+void stub_render_pass(void);

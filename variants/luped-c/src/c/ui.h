@@ -32,6 +32,10 @@ void ui_end(void);
 // True when a transaction could not be recorded (the watch's display list is
 // full): the face treats it as Poco's exceptions, and retries.
 bool ui_failed(void);
+// True (once) when queued frames that were never on screen had to be dropped
+// to make room (the window covered by a pop-up doesn't render): the face then
+// repaints everything instead of patching.
+bool ui_take_lost(void);
 
 double ui_text_width(const char *text, UiFont font);
 void ui_draw_text(const char *text, UiFont font, UiColor color, double x, double y);

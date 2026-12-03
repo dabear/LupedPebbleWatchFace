@@ -185,25 +185,35 @@ Invariants
 
 `variants/luped-c/src/c/pebble_main.c`, standing in for Alloy's `Message`.
 
-- **States:** `ready` (the phone's first message has arrived) and `writable`
-  (the outbox may be written).
-- **Start:** `ready = false`. The app sends `15025 = 1` and writes nothing else
-  until the phone's first message.
-- **First inbound message:** `ready = true`. If the phone app's own session
-  (the PebbleKit connection) is up, `writable` becomes true 1 ms later and the
-  face hears onWritable.
-- **A write:** needs `ready && writable` and a message that fits the outbox.
-  It then sets `writable = false`.
-- **Sent or failed callback:** `writable = true`, then onWritable.
-- **Phone app session closes:** `writable = false`, onSuspend, then the
-  `connected` event. **Opens:** `writable = ready`, then onWritable and the
-  `connected` event.
-- **Pebble app session:** closing it suspends the face (its connection state
-  is `watch.connected.app`) without touching `writable`. Opening it re-checks
-  `writable = ready && phone app session up`.
-- **Reopen** (`plat_msg_reopen`, after a failed write, at most every 30 s):
-  `writable = ready && phone app session up`.
-- **Invariant:** a request stays pending until a write succeeds.
+Alloy writes only while the running app's own session exists. Apps can't
+check that: the SDK's PebbleKit connection is one 25 s-debounced flag for
+every third-party session. So this gate learns from the sends themselves.
+
+- **States:** `ready` (the phone's first message has arrived), `in_flight`
+  (a send awaits its outcome) and `link_down` (the last send found no
+  session).
+- **Writable** = `ready && !in_flight && !link_down`.
+- **Start:** the app sends `15025 = 1` (`in_flight`). Its outcome doesn't make
+  the link writable while `!ready`.
+- **Message from the phone:** sets `ready`. After 1 ms, `link_down = false`,
+  and onWritable if writable.
+- **Write:** needs writable and a message that fits the outbox (with a
+  header margin). Sets `in_flight`.
+- **Sent:** clears `in_flight` and `link_down`, then onWritable.
+- **Failed with `APP_MSG_NOT_CONNECTED` or `APP_MSG_SEND_TIMEOUT`:** clears
+  `in_flight`, sets `link_down`, and calls `face_on_send_failed()`, which puts
+  the write's requests back (bolus command unless replaced, refresh, speaker
+  report, telemetry).
+- **Any other failure:** clears `in_flight`, then onWritable (the request is
+  lost, as in Alloy).
+- **Session opens** (Pebble app or third-party event): `link_down = false`,
+  onWritable if writable, then the `connected` event.
+- **Session closes:** onSuspend, then the `connected` event. Write state is
+  unchanged.
+- **Reopen** (the face, after a failed write, at most every 30 s): sets
+  `link_down = false`.
+- **Invariant:** a request whose send found no session stays pending, and is
+  tried again at most every 30 s until a sign of life.
 
 ## 11. C port: display list (Luped C)
 
@@ -216,11 +226,15 @@ Invariants
   pool over.
 - **`begin()` with no rectangle (a full repaint):** first drops every queued
   transaction not yet drawn.
-- **Rejected:** an empty transaction is dropped. One that overflows the pool
-  (8 transactions, 320 commands, 1,536 text bytes) is rolled back (its
-  commands and text) and logged, and `ui_failed()` reports it. The face then
+- **Rejected:** an empty transaction is dropped. Overflowing the commands
+  (320) or text (1,536 bytes) rolls the transaction back and logs it.
+  Overflowing the 8 transactions means the window isn't rendering (a pop-up
+  covers it): every undrawn transaction is dropped as well, and
+  `ui_take_lost()` reports it. Either way `ui_failed()` reports the failure. The face then
   treats it as Poco's exception: `recoverRender`, and in `drawMinuteNow` a
-  stop before later patches and cached widths.
+  stop before later patches and cached widths. After `ui_take_lost()`,
+  `recoverRender` makes the retry a full repaint (`begin()`), and that retry
+  doesn't count against the single one.
 - **System redraws** (no new transaction) draw nothing; the framebuffer keeps
   its pixels.
 

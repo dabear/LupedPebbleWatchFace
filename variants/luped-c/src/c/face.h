@@ -75,6 +75,12 @@ typedef struct {
   int connected;  // -1 null
 } FooterState;
 
+// What the last successful write carried, to put back if its send fails.
+typedef struct {
+  bool bolus, speaker, refresh, telemetry;
+  char bolus_command[160];
+} LastWrite;
+
 typedef struct {
   FaceState state;
   bool configuration_known;
@@ -122,6 +128,7 @@ typedef struct {
   bool has_bolus_command;
   char bolus_command[160];
   int64_t reopened_at;
+  LastWrite last_write;
   bool has_last_alert_event;  // lastAlertEvent !== undefined
   Val last_alert_event;
   // Graph-mode layout remembered for minute redraws
@@ -144,6 +151,7 @@ void face_on_will_focus(bool focused);           // "willFocus"
 void face_on_resize(void);                       // "resize"
 void face_on_writable(void);                     // Message onWritable
 void face_on_suspend(void);                      // Message onSuspend
+void face_on_send_failed(void);                  // the last write's send failed: not connected
 // Message onReadable: entries as [key, value]; values are strings, numbers
 // arrive as their decimal text with is_number set.
 typedef struct {

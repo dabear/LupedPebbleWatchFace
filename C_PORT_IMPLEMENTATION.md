@@ -101,6 +101,19 @@ Deviations from the plan, and why:
     emulator and `test_ui_pebble`).
   - Known limits: readings beyond 64 are dropped (PROTOCOL.md allows 12), and
     strings compare and keep their first 63 bytes.
+- Third review round:
+  - While a pop-up covers the face, PebbleOS doesn't render the window
+    (`window_render` returns when `!on_screen`), so frames queued until the
+    display list overflowed and an old glucose could come back when the
+    pop-up closed. Undrawn frames are now dropped and the face repaints fully
+    (`test_face_covered.c` runs this with the real `ui_pebble.c`).
+  - The PebbleKit connection turned out to be one debounced flag for every
+    third-party session, not Loop's own session, so the write gate now learns
+    from sends (STATE_MACHINES.md §10). A failed send's requests are put back
+    (`face_on_send_failed`).
+  - Smaller fixes: NULL checks for the inbox copy and layers, no write while a
+    send is in flight, unsigned tuples printed unsigned and odd tuple lengths
+    skipped, and timestamps beyond `Date`'s range read "NaN:NaN" as in JS.
 - `resize` stays on `.change` (every frame of the unobstructed-area
   animation), as Alloy subscribes it; `.did_change` would redraw once, a
   battery saving to decide on deliberately.

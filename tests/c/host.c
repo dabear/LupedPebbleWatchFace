@@ -90,6 +90,12 @@ static const struct {
 int ui_width(void) { return g_host.width; }
 int ui_height(void) { return g_host.height; }
 bool ui_round(void) { return g_host.round; }
+bool ui_take_lost(void) {
+  bool lost = g_host.lost;
+  g_host.lost = false;
+  return lost;
+}
+
 bool ui_failed(void) {
   bool failed = g_host.failed;
   g_host.failed = false;
@@ -131,7 +137,10 @@ void ui_begin(double x, double y, double w, double h) {
 }
 
 void ui_end(void) {
-  if (++g_host.end_count == g_host.fail_end_at) g_host.failed = true;
+  if (++g_host.end_count == g_host.fail_end_at) {
+    g_host.failed = true;
+    g_host.lost = g_host.fail_loses;
+  }
   log_open("end");
   log_close();
 }

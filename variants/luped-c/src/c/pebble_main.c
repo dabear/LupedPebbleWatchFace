@@ -32,6 +32,10 @@ int64_t plat_now_ms(void) {
 void plat_local_time(int64_t ms, PlatTime *out) {
   time_t seconds = (time_t)(ms / 1000);
   struct tm *tm = localtime(&seconds);
+  if (!tm) {
+    *out = (PlatTime){0, 0, 1, 0};
+    return;
+  }
   out->hour = tm->tm_hour;
   out->minute = tm->tm_min;
   out->mday = tm->tm_mday;
@@ -149,19 +153,26 @@ void plat_log(const char *text) { APP_LOG(APP_LOG_LEVEL_INFO, "%s", text); }
 // ---- messaging (Alloy's pebble/message) ----------------------------------------
 //
 // At start the app sends key 15025 = 1 (kPKJSReadyMessage) and writes nothing
-// else until the phone's first message; then, and after every sent or failed
-// outbox, the link is writable again and the face hears onWritable.
+// else until the phone's first message.
 //
 // A face without PebbleKit JS exchanges app messages over the phone app's own
-// session (Loop's or Trio's), not the Pebble app's system session
-// (PebbleOS comm_session_get_current_app_session; Alloy gates on
-// sys_app_pp_get_comm_session, the same session). The SDK reports that session
-// as the PebbleKit connection, so writes follow it.
+// session (Loop's or Trio's). Alloy writes only while that session, the
+// running app's, exists (sys_app_pp_get_comm_session), so a request made while
+// it is down stays pending. Apps can't ask for it: the SDK's PebbleKit
+// connection is one flag for every third-party session, debounced by 25 s
+// (PebbleOS debounced_connection_service). So the link learns from the sends
+// themselves:
+//   - one send at a time (in_flight): writing during a send would make
+//     app_message_outbox_begin sleep and fail;
+//   - a send that fails because the session is gone (APP_MSG_NOT_CONNECTED, or
+//     no answer: APP_MSG_SEND_TIMEOUT) puts its requests back (the face's
+//     face_on_send_failed) and pauses writes (link_down) until a sign of life:
+//     a message from the phone, a connection event, or the face's reopen
+//     after a failed write (at most every 30 s);
+//   - any other outcome makes the link writable again (onWritable), as Alloy.
 
-static bool s_ready, s_writable;
+static bool s_ready, s_in_flight, s_link_down;
 static uint32_t s_outbox_size;
-
-static bool app_session_up(void) { return connection_service_peek_pebblekit_connection(); }
 
 // The SDK's MESSAGE_KEY_* are variables, filled in at startup.
 static uint32_t MESSAGE_KEYS[MSG_KEY_COUNT];
@@ -175,14 +186,14 @@ static void init_message_keys(void) {
   MESSAGE_KEYS[MSG_RESULT] = MESSAGE_KEY_RESULT;
 }
 
+static bool link_writable(void) { return s_ready && !s_in_flight && !s_link_down; }
+
 bool plat_msg_write(const MsgEntry *entries, int count) {
-  if (!s_ready || !s_writable) return false;
+  if (!link_writable()) return false;
   // Check the size first: a dictionary write that fails after
   // app_message_outbox_begin leaves the outbox begun, and every later begin
-  // fails. (Dictionary header 1 byte, 7 per tuple, the string with its NUL.)
-  // The send's limit is the outbox less its header (command, transaction id,
-  // UUID): keep a margin, as app_message_outbox_send would refuse it after
-  // begin and leave the outbox begun.
+  // fails. (Dictionary header 1 byte, 7 per tuple, the string with its NUL;
+  // the send's limit is the outbox less its header, so keep a margin.)
   uint32_t size = 1 + 32;
   for (int i = 0; i < count; i++) size += 7 + strlen(entries[i].value) + 1;
   if (size > s_outbox_size) {
@@ -195,21 +206,23 @@ bool plat_msg_write(const MsgEntry *entries, int count) {
   AppMessageResult sent = app_message_outbox_send();
   if (sent != APP_MSG_OK) {
     APP_LOG(APP_LOG_LEVEL_WARNING, "app_message_outbox_send failed: %d", (int)sent);
-    s_writable = false;
     return false;
   }
-  s_writable = false;
+  s_in_flight = true;
   return true;
 }
 
-// Alloy's message.close() and new Message(): after the phone's first message,
-// a new Message is writable while the phone's session is up. Here that resets
-// the write gate, so a lost outbox_sent/failed callback can't block writes for
-// good; the face calls this at most every 30 s, after a failed write. If the
-// outbox is really still busy, the next write fails again and waits.
+// Alloy's message.close() and new Message(), which the face does at most
+// every 30 s after a failed write: try the link again.
 void plat_msg_reopen(void) {
-  s_writable = s_ready && app_session_up();
-  APP_LOG(APP_LOG_LEVEL_INFO, "Message reopened: writable %d", s_writable);
+  s_link_down = false;
+  APP_LOG(APP_LOG_LEVEL_INFO, "Message reopened: writable %d", link_writable());
+}
+
+// A sign that the phone may be reachable: let pending requests go out.
+static void link_maybe_up(void) {
+  s_link_down = false;
+  if (link_writable()) face_on_writable();
 }
 
 #define INBOX_COPY 2048
@@ -226,18 +239,18 @@ static void readable(void *data) {
 
 static void writable(void *data) {
   (void)data;
-  s_writable = true;
-  face_on_writable();
+  link_maybe_up();
 }
 
 static void inbox_received(DictionaryIterator *iter, void *context) {
   (void)context;
-  if (!s_ready) {
-    s_ready = true;
-    if (app_session_up()) app_timer_register(1, writable, NULL);
-  }
+  // A message from the phone: its session is up. (Writes wait 1 ms, like
+  // Alloy's, so they don't start inside this callback.)
+  s_ready = true;
+  app_timer_register(1, writable, NULL);
   // A message read late is overwritten by the next one, as in Alloy.
   s_entry_count = 0;
+  if (!s_inbox) return;
   size_t used = 0;
   for (Tuple *t = dict_read_first(iter); t; t = dict_read_next(iter)) {
     if (t->key == PKJS_READY_KEY) break;  // the proxy's ready message
@@ -257,17 +270,20 @@ static void inbox_received(DictionaryIterator *iter, void *context) {
       memcpy(slot, t->value->cstring, len);
       slot[len] = 0;
       used += len + 1;
-    } else if (t->type == TUPLE_INT || t->type == TUPLE_UINT) {
-      int32_t v;
-      if (t->type == TUPLE_INT)
-        v = t->length == 1 ? t->value->int8 : t->length == 2 ? t->value->int16 : t->value->int32;
-      else
-        v = (int32_t)(t->length == 1 ? t->value->uint8 : t->length == 2 ? t->value->uint16 : t->value->uint32);
+    } else if ((t->type == TUPLE_INT || t->type == TUPLE_UINT) &&
+               (t->length == 1 || t->length == 2 || t->length == 4)) {
       if (room < 16) continue;
-      snprintf(slot, 16, "%ld", (long)v);
+      if (t->type == TUPLE_INT) {
+        int32_t v = t->length == 1 ? t->value->int8 : t->length == 2 ? t->value->int16 : t->value->int32;
+        snprintf(slot, 16, "%ld", (long)v);
+        e->number = v;
+      } else {
+        uint32_t v = t->length == 1 ? t->value->uint8 : t->length == 2 ? t->value->uint16 : t->value->uint32;
+        snprintf(slot, 16, "%lu", (unsigned long)v);
+        e->number = v;
+      }
       used += strlen(slot) + 1;
       e->is_number = true;
-      e->number = v;
     } else {
       continue;
     }
@@ -281,14 +297,24 @@ static void inbox_received(DictionaryIterator *iter, void *context) {
 static void outbox_done(DictionaryIterator *iter, void *context) {
   (void)iter;
   (void)context;
-  if (!s_ready) return;
-  s_writable = true;
+  s_in_flight = false;
+  if (!s_ready) return;  // the startup hello: writes wait for the phone
+  s_link_down = false;
   face_on_writable();
 }
 
 static void outbox_failed(DictionaryIterator *iter, AppMessageResult reason, void *context) {
-  (void)reason;
-  outbox_done(iter, context);
+  (void)iter;
+  (void)context;
+  s_in_flight = false;
+  if (!s_ready) return;
+  if (reason == APP_MSG_NOT_CONNECTED || reason == APP_MSG_SEND_TIMEOUT) {
+    APP_LOG(APP_LOG_LEVEL_INFO, "Send failed (%d): the phone app's session is down", (int)reason);
+    s_link_down = true;
+    face_on_send_failed();
+    return;
+  }
+  face_on_writable();
 }
 
 static void start_messaging(void) {
@@ -302,37 +328,23 @@ static void start_messaging(void) {
   DictionaryIterator *iter;
   if (app_message_outbox_begin(&iter) == APP_MSG_OK) {
     dict_write_int8(iter, PKJS_READY_KEY, 1);
-    app_message_outbox_send();
+    if (app_message_outbox_send() == APP_MSG_OK) s_in_flight = true;
   }
 }
 
 // ---- events (global.js) ----------------------------------------------------------
 
-// The Pebble app's session (watch.connected.app, the face's connection state).
-// Alloy's comm-session event suspends the link when a session closes, and its
-// "connected" event follows either session.
-// Writability stays with the phone app's session; the Pebble app's coming
-// back re-checks it (Alloy's updateActive on the system session's open).
-static void pebble_app_connection(bool connected) {
+// Alloy's comm-session events: a session closing suspends the link (onSuspend);
+// its "connected" event follows both the Pebble app (watch.connected.app, the
+// face's connection state) and third-party sessions. An opening session is a
+// sign of life for the link. The closing one leaves the write state alone: the
+// third-party flag covers every phone app, so only a failed send says Loop's
+// own session is gone.
+static void session_event(bool connected) {
   if (connected)
-    s_writable = s_ready && app_session_up();
+    link_maybe_up();
   else
     face_on_suspend();
-  face_on_connected();
-}
-
-// The phone app's own session, which carries the messages. Opening it makes
-// the link writable once the phone has said hello (Alloy's updateActive), and
-// what is pending goes out; closing it suspends the link, so requests stay
-// pending instead of being lost in a failed send.
-static void phone_app_session(bool connected) {
-  if (connected) {
-    s_writable = s_ready;
-    if (s_writable) face_on_writable();
-  } else {
-    s_writable = false;
-    face_on_suspend();
-  }
   face_on_connected();
 }
 
@@ -369,8 +381,8 @@ static void init(void) {
   face_init();
   start_messaging();
   face_start();
-  connection_service_subscribe((ConnectionHandlers){.pebble_app_connection_handler = pebble_app_connection,
-                                                    .pebblekit_connection_handler = phone_app_session});
+  connection_service_subscribe(
+      (ConnectionHandlers){.pebble_app_connection_handler = session_event, .pebblekit_connection_handler = session_event});
   tick_timer_service_subscribe(MINUTE_UNIT, minute_tick);
   app_focus_service_subscribe_handlers((AppFocusHandlers){.will_focus = will_focus});
   unobstructed_area_service_subscribe((UnobstructedAreaHandlers){.change = unobstructed_change}, NULL);

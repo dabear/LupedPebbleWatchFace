@@ -148,6 +148,13 @@ static void reading_time(char *out, size_t cap) {
     sb_str(&sb, "--:--");
     return;
   }
+  // new Date() holds at most 8.64e15 ms; beyond, JS shows "NaN:NaN".
+  if (updated > 8.64e15) {
+    StrBuf sb;
+    sb_init(&sb, out, cap);
+    sb_str(&sb, "NaN:NaN");
+    return;
+  }
   clock_text((int64_t)updated, out, cap);
 }
 

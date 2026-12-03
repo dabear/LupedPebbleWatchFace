@@ -38,6 +38,8 @@ typedef struct {
   int fail_end_at;  // ui_end call (1-based) whose transaction fails; 0 never
   int end_count;
   bool failed;
+  bool lost;        // ui_take_lost()'s answer after the injected failure
+  bool fail_loses;  // the injected failure also drops queued frames
   int write_count, reopens;
   JsonBuf log, vibes, native_calls, writes;
   int log_count, vibe_count, native_count, writes_n;

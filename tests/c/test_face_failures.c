@@ -46,5 +46,22 @@ int main(void) {
   assert(g_face.render_timer != 0);
   assert(g_face.diagnostics.render_failures == 1);
   puts("face: a failed minute patch stops the redraw");
+
+  // A send that fails because the phone app's session is gone puts its
+  // requests back, as Alloy's throwing write left them pending.
+  g_face.refresh_pending = true;
+  g_face.speaker_report_pending = true;
+  host_reset_records();
+  face_flush_outbound();  // refresh goes out first
+  assert(!g_face.refresh_pending && g_face.speaker_report_pending);
+  face_on_send_failed();
+  assert(g_face.refresh_pending);
+  g_face.has_bolus_command = true;
+  strcpy(g_face.bolus_command, "mute:30@1700000060");
+  face_flush_outbound();
+  assert(!g_face.has_bolus_command);
+  face_on_send_failed();
+  assert(g_face.has_bolus_command && strcmp(g_face.bolus_command, "mute:30@1700000060") == 0);
+  puts("face: a failed send keeps its requests");
   return 0;
 }

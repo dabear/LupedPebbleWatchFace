@@ -47,6 +47,8 @@ const FLAGS = [
   SRC,
   "-I",
   TESTS,
+  "-I",
+  path.join(TESTS, "pebble_stub"),
 ];
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "luped-c-"));
 
@@ -78,6 +80,7 @@ for (const [name, sources] of [
       "-I",
       path.join(TESTS, "pebble_stub"),
       path.join(SRC, "ui_pebble.c"),
+      path.join(TESTS, "pebble_stub", "pebble_stub.c"),
       path.join(TESTS, "test_ui_pebble.c"),
       "-o",
       binary,
@@ -117,6 +120,17 @@ for (const [name, sources] of [
     `largest frame has ${text} text bytes; UI_TEXT_BYTES is ${limit("UI_TEXT_BYTES")}`
   );
 }
+
+// The face with the watch's display list while a pop-up stops rendering.
+execFileSync(
+  build("test_face_covered", [
+    ...PORTABLE.filter((file) => !file.endsWith("host.c")),
+    path.join(SRC, "ui_pebble.c"),
+    path.join(TESTS, "pebble_stub", "pebble_stub.c"),
+    path.join(TESTS, "test_face_covered.c"),
+  ]),
+  { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"] }
+);
 
 // The face's failure paths, against the recording host with injected failures.
 execFileSync(
