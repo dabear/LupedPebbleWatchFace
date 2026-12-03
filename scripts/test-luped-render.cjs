@@ -137,6 +137,17 @@ for (const hostAlertState of [0, 1, 2, 3, 4, -2, -3]) {
   record("no-data", api, () => api.face.drawNow());
 }
 
+// An empty ERROR is falsy: the graph says "Waiting for CGM", as with none.
+{
+  const api = configuredFace("luped", "emery", {
+    glucose: null,
+    delta: null,
+    readings: [],
+    error: "",
+  });
+  record("error-empty", api, () => api.face.drawNow());
+}
+
 // Status strip variants: IOB/COB, a phone-formatted line with a tab, and none.
 {
   const api = configuredFace("luped", "emery", { statusLine: "ISF\t3.0" });

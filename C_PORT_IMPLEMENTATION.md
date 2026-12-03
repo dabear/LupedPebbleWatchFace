@@ -49,6 +49,42 @@ Deviations from the plan, and why:
   `max_height * 22 / 100`; the port takes `max_height` as a one-line
   `graphics_text_layout_get_content_size` height. The pixel-identical Round 2
   screenshots confirm it for the fonts on screen there.
+- Review follow-ups (2026-12-03): `plat_msg_reopen` re-opens the write gate
+  (writable once the phone has spoken and its session is up), so a lost
+  sent/failed callback blocks writes for at most 30 s; transactions are
+  clipped to the screen and empty ones dropped, so none stays pending and
+  stalls the layer pool; an overflowing frame is logged and rolled back.
+  `tests/c/test_ui_pebble.c` runs `ui_pebble.c` against a stub SDK
+  (`tests/c/pebble_stub/pebble.h`), and `npm test` checks that the largest
+  golden frame (101 commands) fits the display list twice. `pebble_main.c`
+  is still covered only by the emulator.
+- Audit follow-ups (2026-12-03, independent read-only audit):
+  - Writes now follow the phone app's own session (Loop's or Trio's, the SDK's
+    PebbleKit connection), not the Pebble app's: a JS-free face's messages
+    travel only there (PebbleOS `comm_session_get_current_app_session`). Its
+    connect and disconnect events make the link writable or suspend it, so
+    requests stay pending while it is down.
+  - `plat_msg_write` checks the size against the outbox before
+    `app_message_outbox_begin` (a failed dictionary write would leave the
+    outbox begun for good) and checks `app_message_outbox_send`.
+  - A `begin()` full frame supersedes queued frames not yet drawn, so bursts
+    (resize animation, launch) can't overflow the layer pool.
+  - An empty or numeric-0 `ERROR` draws "Waiting for CGM" as in JS; strings are
+    cut on UTF-8 boundaries; a one-element trend array names its arrow;
+    `toFixed` above 2^53 prints exact digits; no undefined casts at the ends
+    of the double range. New goldens: `error-empty` (render and protocol),
+    `direction-array`.
+  - `time_ms` can step back within a second on the watch (its millisecond part
+    isn't in step with its seconds), which drew "1m" for a 120 s old loop:
+    `plat_now_ms` no longer goes backwards by less than a second.
+  - Emulator A/B after these: graph and Large Glucose on both platforms are
+    pixel-identical to JS (one Time 2 pair differed only in the footer clock,
+    which ticked between shots).
+- `resize` stays on `.change` (every frame of the unobstructed-area
+  animation), as Alloy subscribes it; `.did_change` would redraw once, a
+  battery saving to decide on deliberately.
+- `fullDrawMs`/`minuteDrawMs` in DIAGNOSTICS now time building the display
+  list; the pixels are drawn afterwards in the layers' update procs.
 - Writes: `plat_msg_write` fails while the outbox is busy or before the phone's
   first message, where Alloy's `write` throws; the reopen path only retries.
 

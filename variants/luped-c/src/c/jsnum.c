@@ -8,27 +8,25 @@
 static const double POW10[] = {1e0,  1e1,  1e2,  1e3,  1e4,  1e5,  1e6,  1e7,  1e8,  1e9,  1e10, 1e11,
                                1e12, 1e13, 1e14, 1e15, 1e16, 1e17, 1e18, 1e19, 1e20, 1e21, 1e22};
 
-// 10^e beyond the exact table, by repeated scaling (no libm pow on the watch).
-static double pow10_far(int e) {
-  double v = 1;
-  if (e >= 0)
-    while (e--) v *= 10;
-  else
-    while (e++) v /= 10;
-  return v;
+// x * 10^e: rounded once when 10^e is exact; otherwise in exact 1e22 steps,
+// so no intermediate result overflows or underflows (not correctly rounded
+// then, which only matters far outside a CGM's values).
+static double scale10(double x, int e) {
+  while (e > 22) {
+    x *= 1e22;
+    e -= 22;
+  }
+  while (e < -22) {
+    x /= 1e22;
+    e += 22;
+  }
+  return e >= 0 ? x * POW10[e] : x / POW10[-e];
 }
 
 static double pow10i(int e) {
   if (e >= 0 && e <= 22) return POW10[e];
   if (e < 0 && e >= -22) return 1 / POW10[-e];
-  return pow10_far(e);
-}
-
-// x * 10^e, rounded once when 10^e is exact.
-static double scale10(double x, int e) {
-  if (e >= 0 && e <= 22) return x * POW10[e];
-  if (e < 0 && e >= -22) return x / POW10[-e];
-  return x * pow10_far(e);
+  return scale10(1, e);
 }
 
 static int put(char *out, size_t cap, const char *s, size_t n) {
@@ -73,14 +71,31 @@ int js_to_fixed(double x, int digits, char *out, size_t cap) {
   }
   uint64_t q;
   if (x >= 9007199254740992.0) {
-    // An integer already: its digits are exact.
-    double ip = x;
+    // An integer already (below 1e21 < 2^70): its exact digits, from
+    // mantissa << e in four 32-bit limbs divided down by 10.
+    uint64_t raw;
+    memcpy(&raw, &x, sizeof(raw));
+    int shift = (int)((raw >> 52) & 0x7ff) - 1075;
+    uint64_t m = (raw & ((1ULL << 52) - 1)) | (1ULL << 52);
+    uint32_t limb[4] = {(uint32_t)m, (uint32_t)(m >> 32), 0, 0};
+    for (int i = 0; i < shift; i++) {
+      uint32_t carry = 0;
+      for (int j = 0; j < 4; j++) {
+        uint32_t next = limb[j] >> 31;
+        limb[j] = (limb[j] << 1) | carry;
+        carry = next;
+      }
+    }
     char rev[32];
     int k = 0;
-    while (ip >= 1 && k < 30) {
-      double next = floor(ip / 10);
-      rev[k++] = (char)('0' + (int)(ip - next * 10));
-      ip = next;
+    while ((limb[0] | limb[1] | limb[2] | limb[3]) && k < 30) {
+      uint64_t rem = 0;
+      for (int j = 3; j >= 0; j--) {
+        uint64_t cur = (rem << 32) | limb[j];
+        limb[j] = (uint32_t)(cur / 10);
+        rem = cur % 10;
+      }
+      rev[k++] = (char)('0' + rem);
     }
     while (k) buf[n++] = rev[--k];
     if (digits) {
@@ -163,6 +178,7 @@ int js_number_to_string(double x, char *out, size_t cap) {
   for (int p = 1; p <= 17; p++) {
     double scaled = scale10(x, p - 1 - e);
     double r = floor(scaled + 0.5);
+    if (!(r >= 0 && r < 1e19)) continue;  // only for the far ends of the double range
     uint64_t candidate = (uint64_t)r;
     int ce = e;
     int cp = p;

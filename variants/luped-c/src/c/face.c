@@ -65,6 +65,9 @@ static void diag_add(int64_t *field, int64_t amount) {
 
 #define DIAG(name) (&F->diagnostics.name)
 
+// Elapsed time here covers building the frame's display list: on the watch the
+// pixels are drawn afterwards, in the layers' update procs (ui_pebble.c), so
+// fullDrawMs/minuteDrawMs no longer include rasterising as they did in Alloy.
 void face_record_draw(bool full, int64_t started_at, int64_t invalidated_pixels) {
   ensure_diagnostics_window();
   int64_t elapsed = max64(0, plat_now_ms() - started_at);
@@ -617,15 +620,17 @@ static const char *const DIRECTION_INDEX[] = {"0", "1", "2", "3", "4", "5", "6"}
 
 // LUPED_DIRECTIONS[values[3]] || "Flat": a property lookup, so 3 and "3" both
 // name the fourth; anything else is Flat.
-static Direction direction_from(const JVal *j) {
+static Direction direction_from(const JvPool *pool, const JVal *j) {
   if (j->type == JV_NUMBER) {
     for (int i = 0; i < 7; i++)
       if (j->num == i) return (Direction)i;
   } else if (j->type == JV_STRING) {
     for (int i = 0; i < 7; i++)
       if (j->len == 1 && strcmp(j->str, DIRECTION_INDEX[i]) == 0) return (Direction)i;
-  } else if (j->type == JV_ARRAY || j->type == JV_BOOL) {
-    // String([3]) is "3"; rare enough to treat like a number in an array.
+  } else if (j->type == JV_ARRAY && j->count == 1) {
+    // String([4]) is "4", so a one-element array names the same arrow.
+    JVal only = jv_index(pool, j, 0);
+    return direction_from(pool, &only);
   }
   return DIR_FLAT;
 }
@@ -639,8 +644,11 @@ static void read_data(const char *text, bool *needs_full_draw, bool *received_da
   JVal root;
   if (!jv_parse(&pool, text, strlen(text), &root) || root.type == JV_NULL || root.type == JV_UNDEFINED) {
     // JSON.parse threw, or values[0] of null did.
-    *needs_full_draw = *needs_full_draw || !F->state.has_error || strcmp(F->state.error, "Bad response") != 0;
+    *needs_full_draw = *needs_full_draw || !F->state.has_error || F->state.error_is_number ||
+                       strcmp(F->state.error, "Bad response") != 0;
     F->state.has_error = true;
+    F->state.error_is_number = false;
+    F->state.error_truthy = true;
     strcpy(F->state.error, "Bad response");
     return;
   }
@@ -666,7 +674,7 @@ static void read_data(const char *text, bool *needs_full_draw, bool *received_da
   data = F->state;
   val_from_json(&data.glucose, &pool, &v[1]);
   val_from_json(&data.delta, &pool, &v[2]);
-  data.direction = direction_from(&v[3]);
+  data.direction = direction_from(&pool, &v[3]);
   data.reading_count = 0;
   if (v[4].type == JV_ARRAY) {
     for (int i = 0; i < v[4].count && data.reading_count < MAX_READINGS; i++) {
@@ -745,6 +753,8 @@ static void read_data(const char *text, bool *needs_full_draw, bool *received_da
   F->has_data_signature = true;
   F->data_signature = signature;
   data.has_error = false;
+  data.error_is_number = false;
+  data.error_truthy = false;
   data.error[0] = 0;
   F->state = data;
   if (reading_advanced) {
@@ -763,9 +773,13 @@ static bool ends_with(const char *s, const char *suffix) {
   return a >= b && strcmp(s + a - b, suffix) == 0;
 }
 
+// Cut to the buffer, never inside a UTF-8 character.
 static void copy_text(char *out, size_t cap, const char *s) {
   size_t n = strlen(s);
-  if (n > cap - 1) n = cap - 1;
+  if (n > cap - 1) {
+    n = cap - 1;
+    while (n > 0 && ((unsigned char)s[n] & 0xc0) == 0x80) n--;
+  }
   memcpy(out, s, n);
   out[n] = 0;
 }
@@ -794,9 +808,15 @@ void face_on_readable(const InEntry *entries, int count) {
     } else if (e->key == MSG_ERROR) {
       F->refresh_pending = false;
       F->refresh_started_at = 0;
-      needs_full_draw = needs_full_draw || !F->state.has_error || strcmp(F->state.error, value) != 0;
+      // error !== value: compare what is kept (cut like the stored copy) and the type.
+      char kept[TEXT_MAX];
+      copy_text(kept, sizeof(kept), value);
+      needs_full_draw = needs_full_draw || !F->state.has_error || F->state.error_is_number != e->is_number ||
+                        strcmp(F->state.error, kept) != 0;
       F->state.has_error = true;
-      copy_text(F->state.error, sizeof(F->state.error), value);
+      F->state.error_is_number = e->is_number;
+      F->state.error_truthy = e->is_number ? (e->number != 0 && !isnan(e->number)) : value[0] != 0;
+      strcpy(F->state.error, kept);
     } else if (e->key == MSG_RESULT) {
       // The phone's answer to a watch request, shown for a minute or until
       // the next reading: a long buzz when it was carried out, else a double.

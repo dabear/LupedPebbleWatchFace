@@ -283,7 +283,7 @@ static void graph(double x, double y, double width, double height) {
   ui_fill_rect(C_PANEL, x, y, width, height);
   int n = F->state.reading_count;
   if (!n) {
-    text(F->state.has_error ? F->state.error : "Waiting for CGM", FONT_LABEL, C_INK, x + width / 2,
+    text(F->state.error_truthy ? F->state.error : "Waiting for CGM", FONT_LABEL, C_INK, x + width / 2,
          y + height / 2 - 10, true);
     return;
   }

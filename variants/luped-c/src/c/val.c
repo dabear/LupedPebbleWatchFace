@@ -5,8 +5,12 @@
 
 #include "jsnum.h"
 
+// Cut to VAL_TEXT - 1 bytes, never inside a UTF-8 character.
 static void copy_text(char *out, const char *s, size_t len) {
-  if (len > VAL_TEXT - 1) len = VAL_TEXT - 1;
+  if (len > VAL_TEXT - 1) {
+    len = VAL_TEXT - 1;
+    while (len > 0 && ((unsigned char)s[len] & 0xc0) == 0x80) len--;
+  }
   memcpy(out, s, len);
   out[len] = 0;
 }

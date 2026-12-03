@@ -19,6 +19,7 @@
 - `npm test` builds `tests/c/run_goldens.c` with the host `cc` and requires the Luped goldens to match exactly; behaviour changes go into `main.js.in` and the C together.
 - Keep portable modules free of `pebble.h`, float `printf` and libm beyond `floor`/`sqrt`/`fabs` (`pow`/`log10`/`fmod` alone pushed the image over the cap). The app image (`.text + .data + .bss`) must stay under 64 KB: put large buffers on the heap (`malloc` in init), as the display list and inbox copy are.
 - Text placement needs `fonts_get_font_cap_offset`, which the SDK lacks: PebbleOS computes `max_height * 22 / 100` (`~/code/_research/PebbleOS/fw/applib/fonts/fonts.c`).
+- AppMessage writability follows `connection_service_peek_pebblekit_connection` and the `pebblekit_connection_handler` (the phone app's own session carries a JS-free face's messages), not the Pebble app connection. `time_ms` can step backwards within a second; `plat_now_ms` holds time monotonic.
 - Screenshot fixtures for A/B against the JS build: inject the same `DATA` in both from a scratch copy. A JS fixture that swaps `this.message` must keep a `write` that swallows errors (the emulator has no phone, and the reopen path calls `close()`), or Alloy shows a fatal error.
 
 ## Memory

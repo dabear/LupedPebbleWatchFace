@@ -92,7 +92,16 @@ static bool all_drawn(void) {
   return true;
 }
 
-static void begin_rect(GRect rect) {
+static void begin_rect(GRect rect, bool full) {
+  // begin() with no arguments starts a frame that repaints the whole screen
+  // (face() fills it first), so frames queued but not yet drawn are superseded:
+  // dropping them keeps bursts (resize animation, launch) from filling the pool.
+  if (!s_open && full) {
+    for (int i = 0; i < s_transaction_count; i++) {
+      s_transactions[i].pending = false;
+      layer_set_hidden(s_layers[i], true);
+    }
+  }
   if (!s_open && all_drawn()) {
     // Everything recorded so far is on screen: start over.
     s_transaction_count = 0;
@@ -106,6 +115,9 @@ static void begin_rect(GRect rect) {
     s_current = NULL;
     return;
   }
+  // Only the part on screen is drawn (and a layer with an empty frame may
+  // never run its update proc, which would keep it pending for good).
+  grect_clip(&rect, &GRect(0, 0, s_size.w, s_size.h));
   s_current = &s_transactions[s_transaction_count++];
   s_current->rect = rect;
   s_current->first = (uint16_t)s_command_count;
@@ -113,16 +125,28 @@ static void begin_rect(GRect rect) {
   s_current->pending = false;
 }
 
-void ui_begin_full(void) { begin_rect(GRect(0, 0, s_size.w, s_size.h)); }
+void ui_begin_full(void) { begin_rect(GRect(0, 0, s_size.w, s_size.h), true); }
 
-void ui_begin(double x, double y, double w, double h) { begin_rect(GRect(to_int(x), to_int(y), to_int(w), to_int(h))); }
+void ui_begin(double x, double y, double w, double h) { begin_rect(GRect(to_int(x), to_int(y), to_int(w), to_int(h)), false); }
 
 void ui_end(void) {
   s_open = false;
   if (s_overflow || !s_current) {
     // Poco throws when its display list is full; the face retries in 1 s.
+    APP_LOG(APP_LOG_LEVEL_WARNING, "Display list full: %d transactions, %d commands, %d text bytes",
+            s_transaction_count, s_command_count, s_text_used);
     s_failed = true;
-    if (s_current) s_transaction_count--;
+    if (s_current) {
+      s_command_count = s_current->first;
+      s_transaction_count--;
+    }
+    s_current = NULL;
+    return;
+  }
+  if (s_current->rect.size.w <= 0 || s_current->rect.size.h <= 0) {
+    // Nothing of it is on screen: drop it rather than leave it pending.
+    s_command_count = s_current->first;
+    s_transaction_count--;
     s_current = NULL;
     return;
   }

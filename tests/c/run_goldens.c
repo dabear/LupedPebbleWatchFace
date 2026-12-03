@@ -122,6 +122,7 @@ static void render_scenarios(void) {
   val_null(&g_face.state.glucose);
   val_null(&g_face.state.delta);
   g_face.state.has_error = true;
+  g_face.state.error_truthy = true;
   strcpy(g_face.state.error, "Bad response");
   record_draw_now("error");
 
@@ -130,6 +131,15 @@ static void render_scenarios(void) {
   val_null(&g_face.state.delta);
   g_face.state.reading_count = 0;
   record_draw_now("no-data");
+
+  configured_face(false);
+  val_null(&g_face.state.glucose);
+  val_null(&g_face.state.delta);
+  g_face.state.reading_count = 0;
+  g_face.state.has_error = true;
+  g_face.state.error_truthy = false;
+  g_face.state.error[0] = 0;
+  record_draw_now("error-empty");
 
   configured_face(false);
   val_string(&g_face.state.status_line, "ISF\t3.0");
@@ -398,6 +408,14 @@ static void protocol_scenarios(void) {
     snprintf(name, sizeof(name), "direction-%d", i);
     snapshot(name);
   }
+
+  started_face();
+  receive1(MSG_DATA, DATA_N("3=[4]"));
+  snapshot("direction-array");
+
+  started_face();
+  receive1(MSG_ERROR, "");
+  snapshot("error-empty");
 
   started_face();
   receive1(MSG_DATA, "[]");

@@ -68,6 +68,56 @@ for (const [name, sources] of [
   execFileSync(binary, { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"] });
 }
 
+// The watch's display list and clip layers (ui_pebble.c) against a stub SDK.
+{
+  const binary = path.join(tmp, "test_ui_pebble");
+  execFileSync(
+    CC,
+    [
+      ...FLAGS,
+      "-I",
+      path.join(TESTS, "pebble_stub"),
+      path.join(SRC, "ui_pebble.c"),
+      path.join(TESTS, "test_ui_pebble.c"),
+      "-o",
+      binary,
+    ],
+    { stdio: "inherit" }
+  );
+  execFileSync(binary, { stdio: ["ignore", "ignore", "inherit"] });
+}
+
+// Every golden frame must fit the watch's display list twice over (a full and
+// a minute draw can queue before one render pass), or it fails and retries.
+{
+  const source = fs.readFileSync(path.join(SRC, "ui_pebble.c"), "utf8");
+  const limit = (name) => Number(source.match(new RegExp(`#define ${name} (\\d+)`))[1]);
+  const drawing = new Set(["drawText", "drawLine", "drawCircle", "fillRectangle"]);
+  let commands = 0;
+  let text = 0;
+  for (const scenario of JSON.parse(
+    fs.readFileSync(path.join(__dirname, "goldens", "render-scenarios.json"), "utf8")
+  )) {
+    if (scenario.name.startsWith("helper-")) continue;
+    const ops = scenario.log.filter((entry) => drawing.has(entry[0]));
+    commands = Math.max(commands, ops.length);
+    text = Math.max(
+      text,
+      ops
+        .filter((entry) => entry[0] === "drawText")
+        .reduce((total, entry) => total + Buffer.byteLength(entry[1]) + 1, 0)
+    );
+  }
+  assert.ok(
+    2 * commands <= limit("UI_COMMANDS"),
+    `largest frame has ${commands} commands; UI_COMMANDS is ${limit("UI_COMMANDS")}`
+  );
+  assert.ok(
+    2 * text <= limit("UI_TEXT_BYTES"),
+    `largest frame has ${text} text bytes; UI_TEXT_BYTES is ${limit("UI_TEXT_BYTES")}`
+  );
+}
+
 const runner = build("run_goldens", [
   ...PORTABLE,
   path.join(TESTS, "host.c"),

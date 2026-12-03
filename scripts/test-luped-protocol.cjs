@@ -202,6 +202,18 @@ for (let index = 0; index <= 7; index += 1) {
   });
 }
 
+// A one-element array names the same arrow (the lookup key is String([4]), "4").
+scenario("direction-array", "luped", (api) => {
+  api.receive([["DATA", DATA({ 3: [4] })]]);
+  return snapshot(api);
+});
+
+// An empty ERROR is stored (and later drawn as "Waiting for CGM").
+scenario("error-empty", "luped", (api) => {
+  api.receive([["ERROR", ""]]);
+  return snapshot(api);
+});
+
 scenario("data-empty-array", "luped", (api) => {
   api.receive([["DATA", "[]"]]);
   return snapshot(api);

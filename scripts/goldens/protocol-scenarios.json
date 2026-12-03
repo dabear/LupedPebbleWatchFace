@@ -738,6 +738,92 @@
     }
   },
   {
+    "name": "direction-array",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": 142,
+        "delta": -3,
+        "direction": "FortyFiveUp",
+        "units": "mg/dL",
+        "updated": 1700000000000,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": null,
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": "Loop",
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
+    "name": "error-empty",
+    "variant": "luped",
+    "result": {
+      "state": {
+        "glucose": null,
+        "delta": null,
+        "direction": "NONE",
+        "units": "mg/dL",
+        "updated": 0,
+        "configured": false,
+        "fullScreen": false,
+        "hostAlertState": 0,
+        "error": "",
+        "battery": 100,
+        "iob": null,
+        "cob": null,
+        "lastLoop": null,
+        "closedLoop": null,
+        "statusLine": null,
+        "readings": []
+      },
+      "face": {
+        "configurationKnown": false,
+        "stale": false,
+        "host": null,
+        "hostChange": null,
+        "newProtocol": null,
+        "result": null,
+        "isConnected": true,
+        "speakerReportPending": false,
+        "refreshPending": false,
+        "view": null,
+        "menuIndex": null
+      },
+      "bolusAuth": null,
+      "vibes": [],
+      "nativeCalls": [],
+      "exits": [],
+      "writes": [],
+      "writeCount": 0
+    }
+  },
+  {
     "name": "data-empty-array",
     "variant": "luped",
     "result": {

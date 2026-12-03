@@ -36,7 +36,9 @@ typedef struct {
   bool full_screen;
   Val host_alert_state;
   Val alert_event;
-  bool has_error;
+  bool has_error;      // error != null
+  bool error_is_number; // ERROR arrived as a number (0 is falsy)
+  bool error_truthy;    // Boolean(error)
   char error[TEXT_MAX];
   int battery;
   Val iob, cob, last_loop, closed_loop, status_line;
