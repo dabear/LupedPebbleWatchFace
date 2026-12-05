@@ -114,6 +114,23 @@ Deviations from the plan, and why:
   - Smaller fixes: NULL checks for the inbox copy and layers, no write while a
     send is in flight, unsigned tuples printed unsigned and odd tuple lengths
     skipped, and timestamps beyond `Date`'s range read "NaN:NaN" as in JS.
+- Watch crash on diagonal trend arrows (Dec 3–5): the C face crashed on a
+  real Pebble Time 2 whenever the trend was ↘ or ↗. Loop's device log tied
+  each crash to the first diagonal reading. The cause is an SDK bug, not the
+  face: `arrow()` computes √242 (the only inexact root on the rectangular
+  face), and newlib's `__ieee754_sqrt` reads its constants through absolute
+  pointers in `.text`. SDK 4.33.1's `inject_metadata.py` doesn't copy
+  `.rel.text` into the app's relocation table, so those pointers weren't
+  relocated and the `ldrd` faulted on the SF32LB52. QEMU maps flash at 0, so
+  the emulator never faults. Known upstream (coredevices/PebbleOS#1828, fixed
+  by #2178, SDK 4.44: "affected apps need to be rebuilt").
+  - Fix: `js_sqrt`, fdlibm's integer algorithm with no static data, matching
+    libm bit for bit (`tests/c/test_jsnum.c`). An SDK 4.33.1 build with it has
+    no code relocations and survived the forced diagonal on the watch.
+  - Guard: `scripts/check-elf-relocs.py` fails `pebble build` on any absolute
+    pointer in `.text`.
+  - Red herrings along the way: per-line pauses and antialiasing off seemed to
+    help only because those builds used SDK 4.44.
 - `resize` stays on `.change` (every frame of the unobstructed-area
   animation), as Alloy subscribes it; `.did_change` would redraw once, a
   battery saving to decide on deliberately.

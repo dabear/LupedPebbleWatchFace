@@ -210,7 +210,7 @@ static void arrow(double cx, double cy, Direction direction, UiColor color, doub
                  color, shaft_width);
     double vx = tx - bx;
     double vy = ty - by;
-    double length = sqrt(vx * vx + vy * vy);
+    double length = js_sqrt(vx * vx + vy * vy);
     double px = -vy / length;
     double py = vx / length;
     double steps = point(length, scale);
@@ -279,7 +279,7 @@ static void graph_point(double value, int index, int count, const Bounds *bounds
     // Keep each point, with its dot, inside the circle.
     double radius = ui_width() >> 1;
     double dy = cy - (ui_height() >> 1);
-    double half = js_max(0, floor(sqrt(js_max(0, radius * radius - dy * dy))) - 8);
+    double half = js_max(0, floor(js_sqrt(js_max(0, radius * radius - dy * dy))) - 8);
     x = js_max(radius - half, js_min(radius + half, x));
   }
   *px = x;
@@ -307,7 +307,7 @@ static void graph(double x, double y, double width, double height) {
       double px, py;
       graph_point(values[i], 0, 1, &bounds, minimum, maximum, &px, &py);
       double dy = py - centre;
-      halves[i] = js_max(0, floor(sqrt(js_max(0, radius * radius - dy * dy))) - 8);
+      halves[i] = js_max(0, floor(js_sqrt(js_max(0, radius * radius - dy * dy))) - 8);
     }
     double left = js_max(bounds.x, radius - halves[0]);
     double right = js_min(bounds.x + bounds.width, radius + halves[1]);
@@ -642,7 +642,7 @@ static void round_full_screen_face(double width, double height, int64_t now) {
   // The black bottom, row by row up to the ring's band.
   double inner = cx - 10;
   for (double y = cy + 46; y < cy + inner; y++) {
-    double half = floor(sqrt(inner * inner - (y - cy) * (y - cy)));
+    double half = floor(js_sqrt(inner * inner - (y - cy) * (y - cy)));
     ui_fill_rect(C_INK, cx - half, y, 2 * half, 1);
   }
   char clock[8], date[12], battery[8];

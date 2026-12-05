@@ -29,6 +29,90 @@ static double pow10i(int e) {
   return scale10(1, e);
 }
 
+// fdlibm's e_sqrt.c bit-by-bit square root (as newlib's), integer only, in
+// round-to-nearest. It has no static data, so the app needs no relocations
+// in its code.
+double js_sqrt(double x) {
+  uint64_t bits;
+  memcpy(&bits, &x, sizeof(bits));
+  int32_t ix0 = (int32_t)(bits >> 32);
+  uint32_t ix1 = (uint32_t)bits;
+  const uint32_t sign = 0x80000000u;
+  if ((ix0 & 0x7ff00000) == 0x7ff00000) return x * x + x;  // inf, NaN
+  if (ix0 <= 0) {
+    if (((ix0 & (int32_t)~sign) | (int32_t)ix1) == 0) return x;  // +-0
+    if (ix0 < 0) return (x - x) / (x - x);                        // negative: NaN
+  }
+  int32_t m = ix0 >> 20;
+  if (m == 0) {  // subnormal
+    while (ix0 == 0) {
+      m -= 21;
+      ix0 |= (int32_t)(ix1 >> 11);
+      ix1 <<= 21;
+    }
+    int32_t i;
+    for (i = 0; (ix0 & 0x00100000) == 0; i++) ix0 <<= 1;
+    m -= i - 1;
+    if (i) ix0 |= (int32_t)(ix1 >> (32 - i));
+    ix1 <<= i;
+  }
+  m -= 1023;
+  ix0 = (ix0 & 0x000fffff) | 0x00100000;
+  if (m & 1) {
+    ix0 += ix0 + (int32_t)((ix1 & sign) >> 31);
+    ix1 += ix1;
+  }
+  m >>= 1;
+  ix0 += ix0 + (int32_t)((ix1 & sign) >> 31);
+  ix1 += ix1;
+  int32_t q = 0, s0 = 0, t;
+  uint32_t q1 = 0, s1 = 0, t1, r = 0x00200000;
+  while (r != 0) {
+    t = s0 + (int32_t)r;
+    if (t <= ix0) {
+      s0 = t + (int32_t)r;
+      ix0 -= t;
+      q += (int32_t)r;
+    }
+    ix0 += ix0 + (int32_t)((ix1 & sign) >> 31);
+    ix1 += ix1;
+    r >>= 1;
+  }
+  r = sign;
+  while (r != 0) {
+    t1 = s1 + r;
+    t = s0;
+    if ((t < ix0) || ((t == ix0) && (t1 <= ix1))) {
+      s1 = t1 + r;
+      if (((t1 & sign) == sign) && (s1 & sign) == 0) s0 += 1;
+      ix0 -= t;
+      if (ix1 < t1) ix0 -= 1;
+      ix1 -= t1;
+      q1 += r;
+    }
+    ix0 += ix0 + (int32_t)((ix1 & sign) >> 31);
+    ix1 += ix1;
+    r >>= 1;
+  }
+  // Round to nearest (fdlibm finds the direction with one +- tiny).
+  if ((ix0 | (int32_t)ix1) != 0) {
+    if (q1 == 0xffffffffu) {
+      q1 = 0;
+      q += 1;
+    } else {
+      q1 += (q1 & 1);
+    }
+  }
+  int32_t hi = (q >> 1) + 0x3fe00000;
+  uint32_t lo = q1 >> 1;
+  if ((q & 1) == 1) lo |= sign;
+  hi += (m << 20);
+  bits = ((uint64_t)(uint32_t)hi << 32) | lo;
+  double z;
+  memcpy(&z, &bits, sizeof(z));
+  return z;
+}
+
 static int put(char *out, size_t cap, const char *s, size_t n) {
   if (cap) {
     size_t m = n < cap - 1 ? n : cap - 1;

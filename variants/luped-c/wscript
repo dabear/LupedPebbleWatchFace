@@ -1,3 +1,7 @@
+import os
+import subprocess
+import sys
+
 top = '.'
 out = 'build'
 
@@ -20,3 +24,14 @@ def build(ctx):
     ctx.env = cached_env
     ctx.set_group('bundle')
     ctx.pbl_bundle(binaries=binaries)
+    ctx.add_post_fun(lambda ctx: check_relocations(ctx, binaries))
+
+
+# Absolute pointers in .text (non-PIC libm code such as sqrt) aren't
+# relocated by SDKs before 4.44 and fault the app on Pebble Time 2
+# (coredevices/PebbleOS#1828): refuse such a binary.
+def check_relocations(ctx, binaries):
+    script = os.path.join(ctx.path.abspath(), '..', '..', 'scripts', 'check-elf-relocs.py')
+    elfs = [ctx.path.get_bld().make_node(b['app_elf']).abspath() for b in binaries]
+    if subprocess.call([sys.executable, script] + elfs) != 0:
+        ctx.fatal('absolute pointers in app code: see scripts/check-elf-relocs.py')
