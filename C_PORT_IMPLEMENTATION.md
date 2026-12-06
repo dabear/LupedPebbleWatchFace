@@ -31,7 +31,12 @@ not** and stays JavaScript. What exists and how it was checked:
   redrawn clipped to it) leave no artifacts.
 - Memory: 51.5 KB app heap free at runtime on both platforms (JavaScript build:
   ~28.7 KB); app image well under the 64 KB virtual-size cap.
-- Not yet done: M7 (remote), on-device soak and battery comparison, a real
+- Battery, first measurement (2026-12-06, Pebble Time 2, build `0eea88e`
+  with Loop): about 4 % per day, against 12.5–14 % per day for the JavaScript
+  build (7–8 days per charge), so about 25 days if it holds. One day only:
+  confirm over a full charge cycle (down to ~20 %), as the percentage isn't
+  linear and phone traffic varies by day.
+- Not yet done: M7 (remote), the full-cycle battery confirmation, a real
   phone link with Loop/Trio (the native `app_message` path, including the 15025
   handshake, is untested against elbbepTransport), the pixel-budget table, and
   the release script's native path.
@@ -494,7 +499,8 @@ bytes as 32 lowercase hex.
 4. **Pixel budget.** Recompute the fixed daily table (AGENTS.md "Pixel-budget
    reporting": 1 full frame + 288 CGM updates + 1,440 clock redraws + 1 date
    redraw) and update the table in `AGENTS.md` with the new numbers, date, commit.
-5. **On-device soak.** Battery over ≥ 24 h vs the Alloy build; find a phone
+5. **On-device soak.** Battery over ≥ 24 h vs the Alloy build (first day:
+   ~4 %/day vs 12.5–14 %; confirm over a full cycle); find a phone
    (Loop/Trio via elbbepTransport) and exercise: readings, alert buzz+sound,
    Find my Pebble, stale, and a signed bolus.
 6. **Cutover.** Decide with the user whether the C variants replace the JS ones
