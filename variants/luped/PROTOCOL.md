@@ -212,7 +212,7 @@ it, so the remote stops waiting after a few seconds and goes on without one.
 Boluses are only ever signed; there is no unsigned bolus request (`bolus:` and
 `forcedbolus:` are not commands). The watchface gets no button presses, so
 Luped Remote sends them (`signedbolus:<units>`, after its confirmation screen
-and only while its Allow bolus setting is on); the watchface only shows their
+and only while the phone has issued it a bolus key); the watchface only shows their
 answers.
 
 - **Session key, phone to watch:** `COMMAND auth:v1:<sid>:<key>`. `sid` is 16

@@ -71,8 +71,6 @@ const SETTINGS = [
   { id: "carbStep", label: "Carb step", unit: "g", options: [1, 5, 10], value: 5 },
   { id: "carbMax", label: "Carb max", unit: "g", options: [10, 20, 30, 50, 75, 100], value: 50 },
   { id: "bolusStep", label: "Bolus step", unit: "U", options: [0.05, 0.1, 0.25, 0.5], value: 0.1 },
-  { id: "bolusMax", label: "Bolus max", unit: "U", options: [0.5, 1, 2, 3, 5], value: 1 },
-  { id: "allowBolus", label: "Allow bolus", options: [0, 1], value: 0 },
 ];
 
 function setting(id) {
@@ -80,7 +78,7 @@ function setting(id) {
 }
 
 function settingText(item, value) {
-  return item.id === "allowBolus" ? (value ? "On" : "Off") : `${value} ${item.unit}`;
+  return `${value} ${item.unit}`;
 }
 
 // @endif
@@ -1458,9 +1456,9 @@ class CrimsonBearWatchface {
     return id === "settings" || (this.isConnected && (id !== "bolus" || Boolean(this.bolusAuth)));
   }
 
-  // Bolus shows in the list only while Allow bolus is on.
+  // Bolus shows in the list only while the phone has given the watch its bolus key.
   helperActions() {
-    return ACTIONS.filter((action) => action.id !== "bolus" || setting("allowBolus"));
+    return ACTIONS.filter((action) => action.id !== "bolus" || Boolean(this.bolusAuth));
   }
 
   // The picker's amount (or `count` steps of it), at most two decimals.
@@ -1739,7 +1737,7 @@ class CrimsonBearWatchface {
       return;
     }
     const step = setting(id === "carbs" ? "carbStep" : "bolusStep");
-    const max = setting(id === "carbs" ? "carbMax" : "bolusMax");
+    const max = setting("carbMax");
     this.picker = {
       action: id,
       label: ACTIONS.find((action) => action.id === id).label,
@@ -1824,11 +1822,18 @@ class CrimsonBearWatchface {
   }
 
   // The bolus picker for `grams` of carbs, starting at exactly the recommendation
-  // (steps counted from it) and stopping at the watch's and the phone's
-  // maximum bolus, whichever is lower.
+  // (steps counted from it) and stopping at the phone's maximum bolus. Without
+  // that maximum there is no bound to offer, so no bolus is.
   helperBolusPicker({ grams, absorption }, recommended, phoneMax, note) {
+    if (phoneMax == null) {
+      this.result = "bolus:no max from phone";
+      this.resultUntil = Date.now() + 60000;
+      this.view = "result";
+      Vibes.doublePulse();
+      return;
+    }
     const step = setting("bolusStep");
-    const max = phoneMax == null ? setting("bolusMax") : Math.min(setting("bolusMax"), phoneMax);
+    const max = phoneMax;
     // Steps are counted from the recommendation, so it is exactly the starting
     // amount (0.45 U steps to 0.35 and 0.55); without one, from 0.
     const fits = recommended != null && recommended > 0 && recommended <= max + 1e-9;
@@ -1842,7 +1847,7 @@ class CrimsonBearWatchface {
   }
 
   // Sends the confirmed request (PROTOCOL.md, COMMAND); a bolus only signed,
-  // with the phone's session key, and only while Allow bolus is on.
+  // with the phone's session key.
   helperSend() {
     const { action, command, lines } = this.confirmation;
     this.view = "result";
@@ -1854,9 +1859,8 @@ class CrimsonBearWatchface {
       Vibes.doublePulse();
       return;
     }
-    if (action === "bolus" && (!setting("allowBolus") || !this.bolusAuth)) {
-      if (setting("allowBolus")) this.requestSignedBolus(command); // "bolus: no key"
-      else this.view = "main";
+    if (action === "bolus" && !this.bolusAuth) {
+      this.requestSignedBolus(command); // "bolus: no key"
       return;
     }
     // A short buzz for "sent" (only now: a refusal above has its own double

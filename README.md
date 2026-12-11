@@ -139,20 +139,21 @@ its connecting screen.
   override (`override:cancel`), End temp target (`temptarget:cancel`), and Bolus,
   only as Luped's signed bolus (`signedbolus:<units>`, or
   `signedbolus:<units>:<grams>` with carbs, which the phone adds first and gives
-  no bolus without), shown only after **Allow bolus** is turned on in Settings
-  (off by default). Carbs, on their own or with a bolus, get an absorption
+  no bolus without), shown only while the phone has given the watch its bolus
+  key, which it does only when boluses from the watch are allowed in the
+  phone's settings. Carbs, on their own or with a bolus, get an absorption
   after their grams (Fast, Medium or Slow, Medium first; sent as
   `carbs:<grams>:<absorption>` and in the bolus and recommendation requests).
   A bolus starts with its carbs (0 g, the start, for none);
   the remote then asks the phone what it recommends with them
   (`recommend:<grams>[:<absorption>]`, answered on `RECOMMEND`) and opens the
   bolus picker at exactly that amount (stepping by the bolus step from it),
-  showing it, up to the lower of the watch's and the phone's
-  maximum bolus. The confirm screen shows the bolus, the carbs and the
+  showing it, up to the phone's maximum bolus (the watch has no maximum of its
+  own; without the phone's, no bolus is offered). The confirm screen shows the bolus, the carbs and the
   recommendation (in red when the bolus is over it, which the phone refuses).
   If the phone refuses (watch boluses off, no recent glucose) the remote says
   why at once; if it doesn't answer within 6 s (a phone without
-  recommendations), the picker opens without one. After sending, the remote
+  recommendations or a maximum), the remote says "no max from phone". After sending, the remote
   keeps waiting after the carbs answer until the bolus answer arrives.
   **Presets** asks the phone for its presets (`presets`, answered on
   `PRESETS`) and lists them to start one: override presets, then temp targets
@@ -160,7 +161,7 @@ its connecting screen.
   names cut with "…", and End preset / End temp target for what runs. Each is
   confirmed like any request.
 - **Settings** (on the watch, kept in its storage): the mute duration selected first, carb
-  step and maximum, bolus step and maximum, Allow bolus. The phone still applies
+  step and maximum, bolus step. The phone still applies
   all of its own checks and limits.
 - **Auto-close:** the app returns to the watchface after a minute without a
   button press; the header shows the seconds left. It stays open while a request

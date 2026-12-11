@@ -89,10 +89,6 @@ const data = (host, level, event, glucose = 100) =>
 // Luped Remote
 {
   const context = load("lupedhelper");
-  vm.runInContext(
-    'SETTINGS.find((item) => item.id === "allowBolus").value = 1;',
-    context
-  );
   const face = newFace(context);
   Object.assign(face, { view: "main", menuIndex: 0, secondsLeft: 60, held: {} });
   receive(face, ["DATA", data("Loop", 0, 1)]);
