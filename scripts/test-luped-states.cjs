@@ -626,4 +626,42 @@ const data = (host, level, event, glucose = 100) =>
     }
   }
 }
+// Luped Remote: the mute entry follows index 17 (when the host's mute ends)
+{
+  const context = load("lupedhelper");
+  const face = newFace(context);
+  Object.assign(face, { view: "main", menuIndex: 0, secondsLeft: 60, held: {} });
+  const withMute = (end) => JSON.stringify([...JSON.parse(data("Loop", 0, 1)), 1, end]);
+  const muteLabel = () =>
+    face.helperActions().find((action) => action.id === "mute").label;
+
+  receive(face, ["DATA", data("Loop", 0, 1)]);
+  assert.equal(muteLabel(), "Mute alerts", "an older plugin can't say");
+  face.helperOpen("mute");
+  assert.equal(face.view, "presets");
+  assert.ok(
+    face.presetPick.items.some((item) => item.end),
+    "older plugin: End mute is in the list"
+  );
+
+  receive(face, ["DATA", withMute(0)]);
+  assert.equal(muteLabel(), "Mute alerts");
+  face.view = "main";
+  face.helperOpen("mute");
+  assert.equal(face.view, "presets");
+  assert.ok(
+    !face.presetPick.items.some((item) => item.end),
+    "not muted: durations only"
+  );
+
+  receive(face, ["DATA", withMute(Date.now() + 600000)]);
+  assert.equal(muteLabel(), "End mute");
+  face.view = "main";
+  face.helperOpen("mute");
+  assert.equal(face.view, "confirm");
+  assert.equal(face.confirmation.command, "mute:cancel");
+
+  receive(face, ["DATA", withMute(Date.now() - 1000)]);
+  assert.equal(muteLabel(), "Mute alerts", "an ended mute is not offered");
+}
 console.log("Luped state machine regressions passed");

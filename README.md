@@ -135,7 +135,7 @@ its connecting screen.
   when done, double when not. Back hides the wheel. Without a phone connection
   the actions are dimmed and can't be opened.
 - **Actions:** Mute alerts (`mute:<minutes>`, a list of Loop's durations:
-  30 min, 1, 2 or 4 hours, and End mute as `mute:cancel`), Add carbs (`carbs:<grams>`), End
+  30 min, 1, 2 or 4 hours, and End mute as `mute:cancel`), Log carbs (`carbs:<grams>`), End
   override (`override:cancel`), End temp target (`temptarget:cancel`), and Bolus,
   only as Luped's signed bolus (`signedbolus:<units>`, or
   `signedbolus:<units>:<grams>` with carbs, which the phone adds first and gives

@@ -30,6 +30,7 @@ may send only the first 10, and the watch reads every field by index:
 |    14 | Status line the phone formatted (ISF & target as `ISF<tab>target` around the ring), or `null`                          |
 |    15 | Name of the host app sending it, such as `"Loop"` or `"Trio"`; `null` if unknown when index 16 follows                 |
 |    16 | Luped Remote only: `1` the host uses carb absorption, `0` it doesn't (Luped Remote then doesn't ask for it)            |
+|    17 | Luped Remote only: when the host's alerts stop being muted (ms since Unix epoch), `0` when they aren't muted           |
 
 **Host app (index 15).** Only one app on the phone should use the watch at a
 time: if two apps both host Luped, the watch follows whichever it connects to.
@@ -41,13 +42,19 @@ alarm then and every minute until the watchface is restarted. From then on it
 drops `DATA` naming the other app (alarms included) and keeps following the
 first one.
 
-**Carb absorption (index 16, Luped Remote only).** After the grams of Add carbs
+**Carb absorption (index 16, Luped Remote only).** After the grams of Log carbs
 or of a bolus's carbs, Luped Remote asks how fast they are absorbed (fast,
 medium or slow) and sends it with the request. A host whose carb model has no
 per-entry absorption (Trio's oref) sends `0`: Luped Remote then skips the
 question and sends `carbs:<g>`, `recommend:<g>` and `signedbolus:<units>:<g>`
 without one. A missing index 16 (older hosts) means the host uses it. The
 watchface's `DATA` has no index 16.
+
+**Alert mute (index 17, Luped Remote only).** While the time is in the future,
+Luped Remote's menu says End mute and asks to end the mute; otherwise it offers
+the mute durations. A mute started on the phone shows too. A missing index 17
+(older plugins) means the watch can't tell, and its list of durations also has
+End mute. The watchface's `DATA` has no index 17.
 
 **Presets (Luped Remote only).** `DATA` has no presets. Luped Remote asks with
 `COMMAND presets` and the host answers on the `PRESETS` key (10007, only Luped
