@@ -274,9 +274,12 @@ function vibe() {
   Vibes.pattern(p);
 }
 
+// @if helper
+// @else
 // Time 2 Large Glucose: how far left of centre the number and the trend arrow sit.
 const LARGE_GLUCOSE_SHIFT = 8;
 const LARGE_ARROW_SHIFT = 4;
+// @endif
 
 class CrimsonBearWatchface {
   // Lifecycle and shared state
